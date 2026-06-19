@@ -1,0 +1,19 @@
+{
+  "id": "31da3a93-cc7f-43b0-8903-00c78b1c6f86",
+  "name": "Max Mustermann",
+  "slug": "max-mustermann",
+  "createdAt": "2026-05-03T09:15:00.000Z",
+  "fields": {
+    "email": "max.mustermann@example.com",
+    "phone": "+49 251 1234567",
+    "caseNumber": "2026/0042",
+    "address": "Musterstraße 1, 48143 Münster",
+    "dateOfBirth": "1985-04-12"
+  },
+  "extraFields": [
+    {
+      "key": "gegnerischeAnwaltskanzlei",
+      "label": "Gegnerische Anwaltskanzlei"
+    }
+  ]
+}

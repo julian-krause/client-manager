@@ -1,0 +1,36 @@
+{
+  "period": "2026-06",
+  "readOnly": false,
+  "entries": [
+    {
+      "id": "f3314b43-7194-4e3f-8d4b-33200a948c74",
+      "clientId": "31da3a93-cc7f-43b0-8903-00c78b1c6f86",
+      "clientName": "Max Mustermann",
+      "activity": "Telefonat",
+      "minutes": 10,
+      "minutesOverridden": false,
+      "timestamp": "2026-06-02T09:05:00.000Z",
+      "note": "Sachstand besprochen"
+    },
+    {
+      "id": "fc08bf8e-887d-4bcb-8455-bef7347635c4",
+      "clientId": "9bb200f9-d37f-40ae-a4c3-cdb5d3c5e3e0",
+      "clientName": "Erika Beispiel",
+      "activity": "Dokument schreiben",
+      "minutes": 30,
+      "minutesOverridden": false,
+      "timestamp": "2026-06-10T13:40:00.000Z",
+      "note": "Klageschrift begonnen"
+    },
+    {
+      "id": "3e5af2a7-9108-4751-a94e-cdab70373ceb",
+      "clientId": "9bb200f9-d37f-40ae-a4c3-cdb5d3c5e3e0",
+      "clientName": "Erika Beispiel",
+      "activity": "Brief lesen",
+      "minutes": 15,
+      "minutesOverridden": false,
+      "timestamp": "2026-06-12T15:20:00.000Z",
+      "note": ""
+    }
+  ]
+}

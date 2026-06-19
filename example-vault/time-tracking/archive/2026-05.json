@@ -1,0 +1,36 @@
+{
+  "period": "2026-05",
+  "readOnly": true,
+  "entries": [
+    {
+      "id": "6a2d53a5-da1d-4367-834d-8244d5fdc175",
+      "clientId": "31da3a93-cc7f-43b0-8903-00c78b1c6f86",
+      "clientName": "Max Mustermann",
+      "activity": "Brief lesen",
+      "minutes": 15,
+      "minutesOverridden": false,
+      "timestamp": "2026-05-04T08:30:00.000Z",
+      "note": "Eingangspost gesichtet"
+    },
+    {
+      "id": "c08721ca-6086-44f6-beab-7452ed0f47d5",
+      "clientId": "31da3a93-cc7f-43b0-8903-00c78b1c6f86",
+      "clientName": "Max Mustermann",
+      "activity": "Dokument schreiben",
+      "minutes": 45,
+      "minutesOverridden": true,
+      "timestamp": "2026-05-04T10:00:00.000Z",
+      "note": "Schriftsatz Entwurf"
+    },
+    {
+      "id": "b02ecaf7-de1e-4f12-b876-4be8915df0bf",
+      "clientId": "9bb200f9-d37f-40ae-a4c3-cdb5d3c5e3e0",
+      "clientName": "Erika Beispiel",
+      "activity": "Telefonat",
+      "minutes": 10,
+      "minutesOverridden": false,
+      "timestamp": "2026-05-21T11:15:00.000Z",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "9bb200f9-d37f-40ae-a4c3-cdb5d3c5e3e0",
+  "name": "Erika Beispiel",
+  "slug": "erika-beispiel",
+  "createdAt": "2026-05-20T14:00:00.000Z",
+  "fields": {
+    "email": "erika.beispiel@example.com",
+    "phone": "+49 30 9876543",
+    "caseNumber": "2026/0051",
+    "address": "Beispielweg 7, 10115 Berlin",
+    "dateOfBirth": "1990-11-30"
+  },
+  "extraFields": []
+}

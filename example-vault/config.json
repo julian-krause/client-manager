@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "lang": "de",
+  "theme": "dark",
+  "fieldTemplate": [
+    {
+      "key": "email",
+      "label": "E-Mail"
+    },
+    {
+      "key": "phone",
+      "label": "Telefon"
+    },
+    {
+      "key": "caseNumber",
+      "label": "Aktenzeichen"
+    },
+    {
+      "key": "address",
+      "label": "Adresse"
+    },
+    {
+      "key": "dateOfBirth",
+      "label": "Geburtsdatum"
+    }
+  ],
+  "activities": [
+    {
+      "id": "bb8f9286-75aa-4829-80ed-caeada27d022",
+      "name": "Brief lesen",
+      "minutes": 15
+    },
+    {
+      "id": "dd8f3fc9-7cdf-4949-9aae-d783abf6d161",
+      "name": "Dokument schreiben",
+      "minutes": 30
+    },
+    {
+      "id": "94e017fc-3731-4682-9588-09f66029a251",
+      "name": "Telefonat",
+      "minutes": 10
+    }
+  ],
+  "emailTemplates": [
+    {
+      "id": "dbfcf50a-5034-4e80-9fbf-745e6b1e5838",
+      "name": "Standard",
+      "subject": "Ihr Anliegen – Aktenzeichen {caseNumber}",
+      "body": "Sehr geehrte/r {name},\n\nvielen Dank für Ihre Nachricht. Wir bearbeiten Ihr Anliegen (Aktenzeichen {caseNumber}) und melden uns in Kürze bei Ihnen.\n\nMit freundlichen Grüßen\n\n{date}"
+    }
+  ],
+  "ai": {
+    "provider": "off",
+    "model": "claude-sonnet-4-6",
+    "apiKey": "",
+    "localUrl": "http://localhost:11434",
+    "localModel": "llama3.1"
+  }
+}
