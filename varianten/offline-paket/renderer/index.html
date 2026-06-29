@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #f0efed; }
+    body { font-family: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+
+<div style="display:flex; height:100vh; width:100vw; overflow:hidden;">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside style="width:240px; min-width:240px; height:100%; background:#f7f6f3; border-right:1px solid #e8e7e3; display:flex; flex-direction:column; overflow:hidden; user-select:none;">
+
+    <div style="padding:12px 10px 4px; border-bottom:1px solid #e8e7e3;">
+      <button style="display:flex; align-items:center; gap:8px; width:100%; padding:6px 8px; border-radius:6px;" style-hover="background:#eeede9">
+        <div style="width:26px; height:26px; background:#2d2926; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; color:#f7f6f3; font-weight:600; flex-shrink:0;">MV</div>
+        <div style="display:flex; flex-direction:column; flex:1; min-width:0;">
+          <span style="font-size:13.5px; font-weight:600; color:#1a1916; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Mandantenverwaltung</span>
+          <span style="font-size:11px; color:#9b9891; line-height:1.2;">Kanzlei · Intern</span>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0; color:#9b9891;"><path d="M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div style="padding:8px 10px 4px;">
+      <button style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; background:rgba(0,0,0,0.04); font-size:13px; color:#9b9891;" style-hover="background:rgba(0,0,0,0.07)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Suchen...
+        <span style="margin-left:auto; font-size:11px; color:#c2bfb8; font-weight:500;">⌘K</span>
+      </button>
+    </div>
+
+    <nav style="flex:1; overflow-y:auto; overflow-x:hidden; padding:8px 6px;">
+
+      <div style="margin-bottom:2px;">
+        <button onClick="{{ navTo }}" data-id="dashboard" style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; font-size:13.5px; color:#37352e; background:{{ navDashboard }}; transition:background 0.1s;" style-hover="background:rgba(0,0,0,0.04)">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#9b9891;"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          Dashboard
+        </button>
+      </div>
+
+      <div style="padding:14px 10px 4px; font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Mandanten</div>
+
+      <div style="margin-bottom:2px;">
+        <button onClick="{{ navTo }}" data-id="alle" style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; font-size:13.5px; color:#37352e; background:{{ navAlle }}; transition:background 0.1s;" style-hover="background:rgba(0,0,0,0.04)">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#9b9891;"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Alle Mandanten
+        </button>
+      </div>
+
+      <div style="margin-bottom:2px;">
+        <button onClick="{{ navTo }}" data-id="aktiv" style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; font-size:13.5px; color:#37352e; background:{{ navAktiv }}; transition:background 0.1s;" style-hover="background:rgba(0,0,0,0.04)">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#9b9891;"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Aktive Mandate
+        </button>
+      </div>
+
+      <div style="padding:14px 10px 4px; font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Arbeit</div>
+
+      <div style="margin-bottom:2px;">
+        <button onClick="{{ navTo }}" data-id="dokumente" style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; font-size:13.5px; color:#37352e; background:{{ navDokumente }}; transition:background 0.1s;" style-hover="background:rgba(0,0,0,0.04)">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#9b9891;"><path d="M5 4a1 1 0 011-1h5.586a1 1 0 01.707.293l3.414 3.414A1 1 0 0116 7.414V16a1 1 0 01-1 1H6a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.5"/><path d="M11 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Dokumente
+        </button>
+      </div>
+
+      <div style="margin-bottom:2px;">
+        <button onClick="{{ navTo }}" data-id="vorlagen" style="display:flex; align-items:center; gap:7px; width:100%; padding:6px 10px; border-radius:6px; font-size:13.5px; color:#37352e; background:{{ navVorlagen }}; transition:background 0.1s;" style-hover="background:rgba(0,0,0,0.04)">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#9b9891;"><path d="M4 4h8l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 4v4h4M6 11h8M6 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Vorlagen
+        </button>
+      </div>
+
+    </nav>
+
+    <div style="padding:10px; border-top:1px solid #e8e7e3; display:flex; align-items:center; gap:8px;">
+      <div style="width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,#7c6f5e 0%,#4a3f34 100%); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#f7f6f3; flex-shrink:0;">MK</div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:13px; font-weight:500; color:#1a1916; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Max Kanzler</div>
+        <div style="font-size:11px; color:#9b9891;">Sachbearbeiter</div>
+      </div>
+      <button onClick="{{ openSettings }}" style="color:#9b9891; padding:4px; border-radius:5px;" style-hover="background:rgba(0,0,0,0.06)">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="5" r="1.25" fill="currentColor"/><circle cx="10" cy="10" r="1.25" fill="currentColor"/><circle cx="10" cy="15" r="1.25" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main style="flex:1; height:100%; display:flex; flex-direction:column; background:#fff; overflow:hidden; min-width:0;">
+
+    <!-- Top Bar -->
+    <div style="display:flex; align-items:center; padding:0 28px; height:48px; border-bottom:1px solid #f0efec; flex-shrink:0; gap:6px;">
+
+      <div style="display:flex; align-items:center; gap:5px; flex:1; min-width:0; overflow:hidden;">
+
+        <sc-if value="{{ showDashboard }}" hint-placeholder-val="{{ true }}">
+          <span style="font-size:13px; color:#37352e; font-weight:500;">Dashboard</span>
+        </sc-if>
+
+        <sc-if value="{{ showVorlagen }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px; color:#37352e; font-weight:500;">Vorlagen</span>
+        </sc-if>
+
+        <sc-if value="{{ showListAlle }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px; color:#9b9891;">Mandanten</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0; color:#c2bfb8;"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:13px; color:#37352e; font-weight:500;">Alle Mandanten</span>
+        </sc-if>
+
+        <sc-if value="{{ showListAktiv }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px; color:#9b9891;">Mandanten</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0; color:#c2bfb8;"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:13px; color:#37352e; font-weight:500;">Aktive Mandate</span>
+        </sc-if>
+
+        <sc-if value="{{ showClient }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px; color:#9b9891; flex-shrink:0;">Mandanten</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0; color:#c2bfb8;"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <button onClick="{{ goBack }}" style="font-size:13px; color:#9b9891; flex-shrink:0;" style-hover="color:#37352e">{{ backLabel }}</button>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0; color:#c2bfb8;"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:13px; color:#37352e; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ selectedClientName }}</span>
+        </sc-if>
+
+      </div>
+
+      <div style="display:flex; align-items:center; gap:5px;">
+        <sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ addClient }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; border-radius:6px; font-size:13px; color:#f7f6f3; font-weight:500; background:#1a1916; transition:background 0.15s;" style-hover="background:#37352e">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Neu
+          </button>
+          <button style="display:flex; align-items:center; gap:5px; padding:5px 10px; border-radius:6px; font-size:13px; color:#37352e; transition:background 0.1s;" style-hover="background:#f0efec">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Filter
+          </button>
+        </sc-if>
+        <sc-if value="{{ showStammdaten }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toggleEdit }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; border-radius:6px; font-size:13px; color:#37352e; font-weight:500; transition:background 0.1s;" style-hover="background:#f0efec">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M11 2l3 3-8 8-3 1 1-3 7-9z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ editLabel }}
+          </button>
+        </sc-if>
+        <sc-if value="{{ showZeiterfassung }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ exportZeiten }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; border-radius:6px; font-size:13px; color:#37352e; font-weight:500; background:#f0efec; transition:background 0.1s;" style-hover="background:#e8e7e3">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2v9M5 8l3 3 3-3M3 14h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Als .docx exportieren
+          </button>
+        </sc-if>
+        <sc-if value="{{ showClient }}" hint-placeholder-val="{{ false }}">
+          <button style="padding:5px 7px; border-radius:6px; color:#37352e; transition:background 0.1s;" style-hover="background:#f0efec">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="5" r="1.25" fill="currentColor"/><circle cx="10" cy="10" r="1.25" fill="currentColor"/><circle cx="10" cy="15" r="1.25" fill="currentColor"/></svg>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- Client Header + Tabs (only in client view, outside scroll) -->
+    <sc-if value="{{ showClient }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:18px 36px 0; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:38px; height:38px; border-radius:9px; background:{{ clientColor }}; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:#fff; flex-shrink:0; letter-spacing:0.03em;">{{ clientInitial }}</div>
+          <div>
+            <h1 style="font-size:21px; font-weight:600; color:#1a1916; letter-spacing:-0.4px; line-height:1.2;">{{ selectedClientName }}</h1>
+            <div style="display:flex; align-items:center; gap:7px; margin-top:3px;">
+              <span style="font-size:12px; color:#9b9891;">{{ clientNummer }}</span>
+              <span style="color:#d4d1cb; font-size:12px;">·</span>
+              <span style="font-size:12px; color:#9b9891;">{{ clientRechtsform }}</span>
+              <span style="color:#d4d1cb; font-size:12px;">·</span>
+              <span style="font-size:11px; font-weight:600; color:{{ clientStatusColor }}; background:{{ clientStatusBg }}; padding:2px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.04em;">{{ clientStatusLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 36px; display:flex; align-items:flex-end; border-bottom:1px solid #f0efec; flex-shrink:0;">
+        <button onClick="{{ switchTab }}" data-id="stammdaten" style="padding:7px 16px 10px; font-size:14px; font-weight:{{ tabStammdatenWeight }}; color:{{ tabStammdatenColor }}; background:transparent; border-bottom:2px solid {{ tabStammdatenBorder }}; margin-bottom:-1px; border-radius:0; transition:color 0.1s, border-color 0.15s;" style-hover="color:#37352e">Stammdaten</button>
+        <button onClick="{{ switchTab }}" data-id="zeiterfassung" style="padding:7px 16px 10px; font-size:14px; font-weight:{{ tabZeiterfassungWeight }}; color:{{ tabZeiterfassungColor }}; background:transparent; border-bottom:2px solid {{ tabZeiterfassungBorder }}; margin-bottom:-1px; border-radius:0; transition:color 0.1s, border-color 0.15s;" style-hover="color:#37352e">Zeiterfassung</button>
+        <button onClick="{{ switchTab }}" data-id="brief" style="padding:7px 16px 10px; font-size:14px; font-weight:{{ tabBriefWeight }}; color:{{ tabBriefColor }}; background:transparent; border-bottom:2px solid {{ tabBriefBorder }}; margin-bottom:-1px; border-radius:0; transition:color 0.1s, border-color 0.15s;" style-hover="color:#37352e">Brief oder Mail</button>
+      </div>
+    </sc-if>
+
+    <!-- ═══ SCROLL AREA ═══ -->
+    <div style="flex:1; overflow-y:auto; overflow-x:hidden;">
+
+      <!-- ── DASHBOARD ── -->
+      <sc-if value="{{ showDashboard }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:32px 36px;">
+          <h1 style="font-size:26px; font-weight:600; color:#1a1916; letter-spacing:-0.5px; margin-bottom:4px;">Dashboard</h1>
+          <p style="font-size:14px; color:#9b9891; margin-bottom:28px;">Übersicht aller Mandate</p>
+
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:32px;">
+            <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:20px;">
+              <div style="font-size:10.5px; font-weight:600; color:#b0aca5; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:8px;">Mandanten gesamt</div>
+              <div style="font-size:30px; font-weight:600; color:#1a1916; letter-spacing:-0.5px; line-height:1;">{{ dashTotalClients }}</div>
+              <div style="font-size:12px; color:#9b9891; margin-top:6px;">Alle Mandate</div>
+            </div>
+            <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:20px;">
+              <div style="font-size:10.5px; font-weight:600; color:#166534; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:8px;">Aktive Mandate</div>
+              <div style="font-size:30px; font-weight:600; color:#1a1916; letter-spacing:-0.5px; line-height:1;">{{ dashActiveClients }}</div>
+              <div style="font-size:12px; color:#9b9891; margin-top:6px;">Aktuell laufend</div>
+            </div>
+            <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:20px;">
+              <div style="font-size:10.5px; font-weight:600; color:#b45309; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:8px;">Offene Posten</div>
+              <div style="font-size:24px; font-weight:600; color:#1a1916; letter-spacing:-0.4px; line-height:1;">{{ dashOffenBetrag }}</div>
+              <div style="font-size:12px; color:#9b9891; margin-top:6px;">Offen + Überfällig</div>
+            </div>
+          </div>
+
+          <div style="font-size:14px; font-weight:600; color:#1a1916; margin-bottom:12px;">Letzte Aktivitäten</div>
+          <div style="border:1px solid #e8e7e3; border-radius:10px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:100px 160px 1fr 80px; padding:9px 16px; background:#fafaf8; border-bottom:1px solid #f0efec;">
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Datum</span>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Mandant</span>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Tätigkeit</span>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Dauer</span>
+            </div>
+            <sc-for list="{{ recentActivity }}" as="a">
+              <div style="display:grid; grid-template-columns:100px 160px 1fr 80px; padding:10px 16px; border-bottom:1px solid #f7f6f3; align-items:center; transition:background 0.1s;" style-hover="background:#fafaf8">
+                <span style="font-size:12.5px; color:#9b9891;">{{ a.datum }}</span>
+                <span style="font-size:13px; font-weight:500; color:#37352e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:12px;">{{ a.mandant }}</span>
+                <span style="font-size:13px; color:#6b6863; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:12px;">{{ a.beschreibung }}</span>
+                <span style="font-size:13px; color:#37352e; font-weight:500;">{{ a.dauer }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ── VORLAGEN ── -->
+      <sc-if value="{{ showVorlagen }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:32px 36px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px;">
+            <div>
+              <h1 style="font-size:26px; font-weight:600; color:#1a1916; letter-spacing:-0.5px; margin-bottom:4px;">Vorlagen</h1>
+              <p style="font-size:14px; color:#9b9891;">Brief- und E-Mail-Vorlagen. Platzhalter in der Form <code style="background:#f0efec; padding:1px 6px; border-radius:4px; font-size:12px;">{name}</code>, <code style="background:#f0efec; padding:1px 6px; border-radius:4px; font-size:12px;">{email}</code>, <code style="background:#f0efec; padding:1px 6px; border-radius:4px; font-size:12px;">{nummer}</code> werden beim Verfassen durch die Mandantendaten ersetzt.</p>
+            </div>
+            <button onClick="{{ addTemplate }}" style="display:flex; align-items:center; gap:5px; padding:7px 12px; border-radius:7px; background:#1a1916; color:#f7f6f3; font-size:13px; font-weight:500;" style-hover="background:#37352e">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Neue Vorlage
+            </button>
+          </div>
+
+          <div style="border:1px solid #e8e7e3; border-radius:10px; padding:18px 20px; background:#fafaf8; margin-bottom:22px;">
+            <div style="font-size:11.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; margin-bottom:10px;">Briefkopf</div>
+            <p style="font-size:12.5px; color:#9b9891; margin-bottom:14px;">Eigene Anschrift erscheint im erzeugten .docx rechts oben neben der Empfänger-Anschrift, die Signatur am Ende.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div>
+                <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Eigene Anschrift</div>
+                <textarea value="{{ letterheadAnschrift }}" onInput="{{ updateLetterhead }}" data-field="anschrift" rows="5" placeholder="Kanzlei Mustermann&#10;Musterstraße 1&#10;12345 Musterstadt" style="width:100%; padding:8px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none; resize:vertical; line-height:1.5;"></textarea>
+              </div>
+              <div>
+                <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Signatur (Text)</div>
+                <textarea value="{{ letterheadSignatur }}" onInput="{{ updateLetterhead }}" data-field="signatur" rows="5" placeholder="Mit freundlichen Grüßen&#10;&#10;Max Kanzler&#10;Rechtsanwalt" style="width:100%; padding:8px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none; resize:vertical; line-height:1.5;"></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px; color:#9b9891; margin-bottom:6px;">Unterschrift (PNG, frei schwebend unten links)</div>
+              <sc-if value="{{ hasSignaturImage }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="{{ letterheadSignaturImage }}" style="max-width:240px; max-height:80px; padding:4px; border:1px solid #e8e7e3; border-radius:6px; background:#fff;" />
+                  <button onClick="{{ pickSignaturImage }}" style="padding:6px 12px; border-radius:6px; background:#f0efec; font-size:12.5px; color:#37352e;" style-hover="background:#e8e7e3">Ersetzen</button>
+                  <button onClick="{{ clearSignaturImage }}" style="padding:6px 12px; border-radius:6px; font-size:12.5px; color:#be123c;" style-hover="background:rgba(190,18,60,0.08)">Entfernen</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noSignaturImage }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ pickSignaturImage }}" style="padding:8px 14px; border-radius:6px; background:#f0efec; font-size:13px; color:#37352e;" style-hover="background:#e8e7e3">PNG wählen</button>
+              </sc-if>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <sc-for list="{{ templatesList }}" as="t">
+              <div style="border:1px solid #e8e7e3; border-radius:10px; padding:18px 20px; background:#fff;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                  <select value="{{ t.type }}" onChange="{{ updateTemplate }}" data-id="{{ t.id }}" data-field="type" style="padding:5px 8px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:12px; color:#1a1916; font-family:inherit; outline:none;">
+                    <option value="mail">E-Mail</option>
+                    <option value="brief">Brief</option>
+                  </select>
+                  <input value="{{ t.name }}" onInput="{{ updateTemplate }}" data-id="{{ t.id }}" data-field="name" placeholder="Vorlagenname" style="flex:1; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:14px; font-weight:500; color:#1a1916; font-family:inherit; outline:none;" />
+                  <button onClick="{{ deleteTemplate }}" data-id="{{ t.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Betreff</div>
+                  <input value="{{ t.subject }}" onInput="{{ updateTemplate }}" data-id="{{ t.id }}" data-field="subject" placeholder="Betreff" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                </div>
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Inhalt</div>
+                  <textarea value="{{ t.body }}" onInput="{{ updateTemplate }}" data-id="{{ t.id }}" data-field="body" rows="7" placeholder="Sehr geehrte/r {name}, …" style="width:100%; padding:8px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none; resize:vertical; line-height:1.55;"></textarea>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ templatesEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1.5px dashed #e0deda; border-radius:10px; padding:36px 20px; text-align:center; color:#9b9891; font-size:13px;">
+                Noch keine Vorlagen. Mit „Neue Vorlage" eine erstellen.
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ── CLIENT LIST ── -->
+      <sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:32px 36px 0;">
+          <h1 style="font-size:26px; font-weight:600; color:#1a1916; letter-spacing:-0.5px; margin-bottom:3px;">{{ listTitle }}</h1>
+          <p style="font-size:13px; color:#9b9891; margin-bottom:24px;">{{ listCount }}</p>
+
+          <div style="display:grid; grid-template-columns:1fr 110px 100px 130px 32px; gap:0 12px; padding:0 12px 9px; border-bottom:1px solid #f0efec; align-items:center;">
+            <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Name</span>
+            <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Rechtsform</span>
+            <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Status</span>
+            <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Letzter Kontakt</span>
+            <span></span>
+          </div>
+
+          <sc-for list="{{ displayClients }}" as="client">
+            <div onClick="{{ openClient }}" data-id="{{ client.id }}" style="display:grid; grid-template-columns:1fr 110px 100px 130px 32px; gap:0 12px; padding:0 12px; min-height:54px; align-items:center; border-bottom:1px solid #f7f6f3; cursor:pointer; transition:background 0.1s;" style-hover="background:#fafaf8">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div style="width:32px; height:32px; border-radius:8px; background:{{ client.color }}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; flex-shrink:0; letter-spacing:0.03em;">{{ client.initial }}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:14px; font-weight:500; color:#1a1916; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ client.name }}</div>
+                  <div style="font-size:11.5px; color:#9b9891; margin-top:1px;">{{ client.nummer }}</div>
+                </div>
+              </div>
+              <span style="font-size:13px; color:#6b6863;">{{ client.rechtsform }}</span>
+              <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; color:{{ client.statusColor }}; background:{{ client.statusBg }}; padding:3px 9px; border-radius:20px; letter-spacing:0.04em; text-transform:uppercase;">{{ client.statusLabel }}</span>
+              <span style="font-size:13px; color:#9b9891;">{{ client.letzterKontakt }}</span>
+              <div style="display:flex; justify-content:center; color:#c2bfb8;">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M5.5 3.5L9 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- ── CLIENT DETAIL ── -->
+      <sc-if value="{{ showClient }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:28px 36px;">
+
+          <!-- STAMMDATEN -->
+          <sc-if value="{{ showStammdaten }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:52px; align-items:flex-start;">
+
+              <div style="flex:0 0 390px; min-width:0;">
+
+                <div style="margin-bottom:22px;">
+                  <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; padding-bottom:8px; border-bottom:1px solid #f0efec; margin-bottom:2px;">Basisdaten</div>
+                  <div style="display:flex; align-items:center; min-height:35px; border-radius:5px; padding:0 6px;" style-hover="background:#f7f6f3">
+                    <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97;">Name / Firma</span>
+                    <sc-if value="{{ editMode }}" hint-placeholder-val="{{ false }}">
+                      <input value="{{ clientNameVal }}" onInput="{{ updateField }}" data-field="name" style="flex:1; font-size:13.5px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:5px 8px; font-family:inherit; outline:none;" />
+                    </sc-if>
+                    <sc-if value="{{ notEditMode }}" hint-placeholder-val="{{ true }}">
+                      <span style="flex:1; font-size:13.5px; color:#1a1916; font-weight:500;">{{ clientNameVal }}</span>
+                    </sc-if>
+                  </div>
+                  <sc-for list="{{ stammBasis }}" as="f">
+                    <div style="display:flex; align-items:center; min-height:35px; border-radius:5px; padding:0 6px;" style-hover="background:#f7f6f3">
+                      <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97;">{{ f.label }}</span>
+                      <sc-if value="{{ f.editable }}" hint-placeholder-val="{{ true }}">
+                        <input value="{{ f.value }}" onInput="{{ updateField }}" data-field="{{ f.key }}" style="flex:1; font-size:13.5px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:5px 8px; font-family:inherit; outline:none;" />
+                      </sc-if>
+                      <sc-if value="{{ f.readOnly }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:1; font-size:13.5px; color:#37352e;">{{ f.value }}</span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                  <div style="display:flex; align-items:center; min-height:35px; border-radius:5px; padding:0 6px;" style-hover="background:#f7f6f3">
+                    <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97;">Status</span>
+                    <sc-if value="{{ editMode }}" hint-placeholder-val="{{ false }}">
+                      <select value="{{ clientStatus }}" onChange="{{ updateField }}" data-field="status" style="font-size:12px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:4px 8px; font-family:inherit; outline:none;">
+                        <option value="aktiv">Aktiv</option>
+                        <option value="inaktiv">Inaktiv</option>
+                      </select>
+                    </sc-if>
+                    <sc-if value="{{ notEditMode }}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size:11px; font-weight:600; color:{{ clientStatusColor }}; background:{{ clientStatusBg }}; padding:2px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:0.04em;">{{ clientStatusLabel }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+
+                <div style="margin-bottom:22px;">
+                  <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; padding-bottom:8px; border-bottom:1px solid #f0efec; margin-bottom:2px;">Kontakt</div>
+                  <sc-for list="{{ stammKontakt }}" as="f">
+                    <div style="display:flex; align-items:center; min-height:35px; border-radius:5px; padding:0 6px;" style-hover="background:#f7f6f3">
+                      <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97;">{{ f.label }}</span>
+                      <sc-if value="{{ f.editable }}" hint-placeholder-val="{{ true }}">
+                        <input value="{{ f.value }}" onInput="{{ updateField }}" data-field="{{ f.key }}" style="flex:1; font-size:13.5px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:5px 8px; font-family:inherit; outline:none;" />
+                      </sc-if>
+                      <sc-if value="{{ f.readOnly }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:1; font-size:13.5px; color:{{ f.color }};">{{ f.value }}</span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div>
+                  <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; padding-bottom:8px; border-bottom:1px solid #f0efec; margin-bottom:2px;">Steuer &amp; Recht</div>
+                  <sc-for list="{{ stammSteuer }}" as="f">
+                    <div style="display:flex; align-items:center; min-height:35px; border-radius:5px; padding:0 6px;" style-hover="background:#f7f6f3">
+                      <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97;">{{ f.label }}</span>
+                      <sc-if value="{{ f.editable }}" hint-placeholder-val="{{ true }}">
+                        <input value="{{ f.value }}" onInput="{{ updateField }}" data-field="{{ f.key }}" style="flex:1; font-size:13.5px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:5px 8px; font-family:inherit; outline:none;" />
+                      </sc-if>
+                      <sc-if value="{{ f.readOnly }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:1; font-size:13.5px; color:#37352e;">{{ f.value }}</span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                  <div style="display:flex; align-items:flex-start; min-height:72px; border-radius:5px; padding:8px 6px;" style-hover="background:#f7f6f3">
+                    <span style="width:148px; flex-shrink:0; font-size:13px; color:#a09d97; margin-top:1px;">Notizen</span>
+                    <sc-if value="{{ editMode }}" hint-placeholder-val="{{ false }}">
+                      <textarea value="{{ clientNotizen }}" onInput="{{ updateField }}" data-field="notizen" rows="3" style="flex:1; font-size:13.5px; color:#1a1916; background:#fff; border:1px solid #e8e7e3; border-radius:5px; padding:6px 8px; font-family:inherit; outline:none; resize:vertical; line-height:1.55;"></textarea>
+                    </sc-if>
+                    <sc-if value="{{ notEditMode }}" hint-placeholder-val="{{ true }}">
+                      <span style="flex:1; font-size:13.5px; color:#37352e; line-height:1.55; white-space:pre-wrap;">{{ clientNotizen }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+                  <div>
+                    <div style="font-size:15px; font-weight:600; color:#1a1916;">Beteiligte</div>
+                    <div style="font-size:12px; color:#9b9891; margin-top:2px;">{{ beteiligteCount }}</div>
+                  </div>
+                  <button onClick="{{ openBeteiligter }}" data-id="new" style="display:flex; align-items:center; gap:5px; padding:6px 12px; border-radius:7px; font-size:13px; font-weight:500; color:#37352e; background:#f0efec; transition:background 0.1s;" style-hover="background:#e8e7e3">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    Hinzufügen
+                  </button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <sc-for list="{{ selectedBeteiligte }}" as="person">
+                    <div onClick="{{ openBeteiligter }}" data-id="{{ person.id }}" style="background:#fff; border:1px solid #e8e7e3; border-radius:10px; padding:16px; cursor:pointer; transition:transform 0.18s, box-shadow 0.18s, border-color 0.18s;" style-hover="transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.08); border-color:#d4d1cb">
+                      <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:12px;">
+                        <div style="width:34px; height:34px; border-radius:8px; background:{{ person.color }}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; flex-shrink:0;">{{ person.initial }}</div>
+                        <span style="font-size:10px; font-weight:600; color:{{ person.color }}; background:{{ person.bgLight }}; padding:3px 8px; border-radius:20px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;">{{ person.role }}</span>
+                      </div>
+                      <div style="font-size:13.5px; font-weight:500; color:#1a1916; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ person.name }}</div>
+                      <div style="font-size:12px; color:#9b9891; margin-bottom:2px;">{{ person.kontakt }}</div>
+                      <div style="font-size:11.5px; color:#b0aca5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ person.email }}</div>
+                    </div>
+                  </sc-for>
+                  <div onClick="{{ openBeteiligter }}" data-id="new" style="border:1.5px dashed #e0deda; border-radius:10px; padding:16px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:118px; transition:border-color 0.15s, background 0.15s;" style-hover="border-color:#b0aca5; background:#fafaf8">
+                    <div style="width:28px; height:28px; border-radius:50%; border:1.5px dashed #c2bfb8; display:flex; align-items:center; justify-content:center; color:#9b9891;">
+                      <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </div>
+                    <span style="font-size:12px; color:#9b9891;">Beteiligten hinzufügen</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- ZEITERFASSUNG -->
+          <sc-if value="{{ showZeiterfassung }}" hint-placeholder-val="{{ false }}">
+            <datalist id="dc-beteiligte-list">
+              <sc-for list="{{ beteiligteOptions }}" as="opt">
+                <option value="{{ opt.value }}"></option>
+              </sc-for>
+            </datalist>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:22px;">
+              <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:16px 18px;">
+                <div style="font-size:10.5px; font-weight:600; color:#b0aca5; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">Dauer</div>
+                <div style="font-size:22px; font-weight:600; color:#1a1916; letter-spacing:-0.3px; line-height:1;">{{ zeitStatDauer }}</div>
+                <div style="font-size:11.5px; color:#9b9891; margin-top:6px;">Summe Minuten</div>
+              </div>
+              <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:16px 18px;">
+                <div style="font-size:10.5px; font-weight:600; color:#b0aca5; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">Kosten</div>
+                <div style="font-size:22px; font-weight:600; color:#1a1916; letter-spacing:-0.3px; line-height:1;">{{ zeitStatKosten }}</div>
+                <div style="font-size:11.5px; color:#9b9891; margin-top:6px;">Porto, Telefon, Fahrt</div>
+              </div>
+              <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:16px 18px;">
+                <div style="font-size:10.5px; font-weight:600; color:#b45309; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">Mindestverdienst</div>
+                <div style="font-size:22px; font-weight:600; color:#1a1916; letter-spacing:-0.3px; line-height:1;">{{ zeitStatMin }}</div>
+                <div style="font-size:11.5px; color:#9b9891; margin-top:6px;">60 min · 39 €</div>
+              </div>
+              <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:10px; padding:16px 18px;">
+                <div style="font-size:10.5px; font-weight:600; color:#166534; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:6px;">Maximalverdienst</div>
+                <div style="font-size:22px; font-weight:600; color:#1a1916; letter-spacing:-0.3px; line-height:1;">{{ zeitStatMax }}</div>
+                <div style="font-size:11.5px; color:#9b9891; margin-top:6px;">60 min · 150 €</div>
+              </div>
+            </div>
+            <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:12px; padding:18px 22px; margin-bottom:26px;">
+              <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; margin-bottom:12px;">Neue Erfassung · {{ selectedClientName }}</div>
+              <div style="display:grid; grid-template-columns:130px 1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Datum</div>
+                  <input type="date" value="{{ zfDatum }}" onInput="{{ updateZeitForm }}" data-field="datum" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                </div>
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Vorlage</div>
+                  <select value="{{ zfTaetigkeitId }}" onChange="{{ pickZeitTaetigkeit }}" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;">
+                    <option value="">— freie Tätigkeit —</option>
+                    <sc-for list="{{ zfTaetigkeitOptions }}" as="opt">
+                      <option value="{{ opt.id }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+                </div>
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Tätigkeit</div>
+                  <input value="{{ zfBeschreibung }}" onInput="{{ updateZeitForm }}" data-field="beschreibung" placeholder="Tätigkeit beschreiben …" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                </div>
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Beteiligter</div>
+                  <input list="dc-beteiligte-list" value="{{ zfBeteiligter }}" onInput="{{ updateZeitForm }}" data-field="beteiligter" placeholder="Name oder aus Stammdaten" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 110px 110px auto; gap:10px; align-items:end;">
+                <div>
+                  <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Notizen (optional)</div>
+                  <input value="{{ zfNotizen }}" onInput="{{ updateZeitForm }}" data-field="notizen" placeholder="z. B. interne Anmerkung" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                </div>
+                <sc-if value="{{ zfShowKm }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">KM</div>
+                    <input type="number" min="0" step="0.1" value="{{ zfKm }}" onInput="{{ updateZeitForm }}" data-field="km" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                  </div>
+                </sc-if>
+                <sc-if value="{{ zfShowMinuten }}" hint-placeholder-val="{{ true }}">
+                  <div>
+                    <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Minuten</div>
+                    <input type="number" min="0" value="{{ zfMinuten }}" onInput="{{ updateZeitForm }}" data-field="minuten" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                  </div>
+                </sc-if>
+                <sc-if value="{{ zfShowKosten }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Kosten (€)</div>
+                    <input type="number" min="0" step="0.01" value="{{ zfKosten }}" onInput="{{ updateZeitForm }}" data-field="kosten" readOnly="{{ zfKostenReadOnly }}" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:{{ zfKostenBg }}; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                  </div>
+                </sc-if>
+                <button onClick="{{ addZeitEintrag }}" style="padding:7px 14px; border-radius:7px; background:#1a1916; color:#f7f6f3; font-size:13px; font-weight:500; transition:background 0.15s;" style-hover="background:#37352e">+ Hinzufügen</button>
+              </div>
+            </div>
+            <div style="font-size:15px; font-weight:600; color:#1a1916; margin-bottom:11px;">Einträge</div>
+            <div style="display:grid; grid-template-columns:100px 1fr 170px 80px 32px; padding:0 12px 9px; border-bottom:1px solid #f0efec;">
+              <button onClick="{{ toggleZeitSort }}" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase; background:transparent; padding:0;" style-hover="color:#1a1916">
+                Datum
+                <span style="font-size:10px; color:#9b9891;">{{ zeitSortArrow }}</span>
+              </button>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Tätigkeit</span>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase;">Beteiligter</span>
+              <span style="font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.06em; text-transform:uppercase; text-align:right;">Dauer / Kosten</span>
+              <span></span>
+            </div>
+            <sc-for list="{{ selectedZeiteintraege }}" as="ze">
+              <div style="display:grid; grid-template-columns:100px 1fr 170px 80px 32px; padding:8px 12px; align-items:start; border-bottom:1px solid #f7f6f3; transition:background 0.1s;" style-hover="background:#fafaf8">
+                <span style="font-size:13px; color:#9b9891; padding-top:1px;">{{ ze.displayDatum }}</span>
+                <div style="min-width:0; padding-right:16px;">
+                  <div style="font-size:13.5px; color:#37352e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ze.beschreibung }}</div>
+                  <sc-if value="{{ ze.hasNotizen }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:12px; color:#9b9891; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ze.notizen }}</div>
+                  </sc-if>
+                </div>
+                <span style="font-size:13px; color:#6b6863; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:12px; padding-top:1px;">{{ ze.beteiligter }}</span>
+                <span style="font-size:13.5px; color:#37352e; font-weight:500; text-align:right; padding-top:1px;">{{ ze.dauer }}</span>
+                <button onClick="{{ deleteZeitEintrag }}" data-id="{{ ze.id }}" style="color:#c2bfb8; padding:4px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <!-- BRIEF / MAIL -->
+          <sc-if value="{{ showBrief }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; gap:20px; max-width:760px;">
+              <div style="background:#fafaf8; border:1px solid #e8e7e3; border-radius:12px; padding:18px 22px;">
+                <div style="display:grid; grid-template-columns:120px 1fr; row-gap:10px; column-gap:14px; align-items:center;">
+                  <span style="font-size:12px; color:#9b9891;">Vorlage</span>
+                  <select value="{{ briefTemplateId }}" onChange="{{ pickBriefTemplate }}" style="padding:6px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;">
+                    <option value="">— Vorlage wählen —</option>
+                    <sc-for list="{{ briefTemplateOptions }}" as="opt">
+                      <option value="{{ opt.id }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+
+                  <span style="font-size:12px; color:#9b9891;">Typ</span>
+                  <div style="display:flex; gap:6px;">
+                    <button onClick="{{ setBriefType }}" data-type="mail"  style="padding:5px 12px; border-radius:6px; font-size:12.5px; font-weight:500; background:{{ briefMailBg }}; color:{{ briefMailColor }};" style-hover="background:#e8e7e3">E-Mail</button>
+                    <button onClick="{{ setBriefType }}" data-type="brief" style="padding:5px 12px; border-radius:6px; font-size:12.5px; font-weight:500; background:{{ briefBriefBg }}; color:{{ briefBriefColor }};" style-hover="background:#e8e7e3">Brief</button>
+                  </div>
+
+                  <span style="font-size:12px; color:#9b9891;">Beteiligter</span>
+                  <select value="{{ briefBeteiligterId }}" onChange="{{ pickBriefBeteiligter }}" style="padding:6px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;">
+                    <option value="">— Empfänger frei eingeben —</option>
+                    <sc-for list="{{ briefBeteiligterOptions }}" as="opt">
+                      <option value="{{ opt.id }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+
+                  <span style="font-size:12px; color:#9b9891;">Empfänger</span>
+                  <sc-if value="{{ briefIsMail }}" hint-placeholder-val="{{ true }}">
+                    <input value="{{ briefRecipient }}" onInput="{{ updateBriefField }}" data-field="recipient" placeholder="E-Mail-Adresse" style="padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                  </sc-if>
+                  <sc-if value="{{ briefIsBrief }}" hint-placeholder-val="{{ false }}">
+                    <textarea value="{{ briefRecipient }}" onInput="{{ updateBriefField }}" data-field="recipient" rows="3" placeholder="Anschrift" style="padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none; resize:vertical; line-height:1.5;"></textarea>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Betreff</div>
+                <input value="{{ briefSubject }}" onInput="{{ updateBriefField }}" data-field="subject" placeholder="Betreff" style="width:100%; padding:8px 12px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:14px; color:#1a1916; font-family:inherit; outline:none;" />
+              </div>
+
+              <div>
+                <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Inhalt</div>
+                <textarea value="{{ briefBody }}" onInput="{{ updateBriefField }}" data-field="body" rows="14" placeholder="Inhalt …" style="width:100%; padding:10px 12px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13.5px; color:#1a1916; font-family:inherit; outline:none; resize:vertical; line-height:1.6;"></textarea>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
+                <span style="font-size:12px; color:#9b9891; margin-right:auto;">{{ briefStatus }}</span>
+                <button onClick="{{ resetBrief }}" style="padding:7px 14px; border-radius:7px; font-size:13px; color:#37352e;" style-hover="background:#f0efec">Zurücksetzen</button>
+                <button onClick="{{ sendBrief }}" style="display:flex; align-items:center; gap:5px; padding:7px 14px; border-radius:7px; background:#1a1916; color:#f7f6f3; font-size:13px; font-weight:500;" style-hover="background:#37352e">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-5-4 12-3-5-5-2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  {{ briefSendLabel }}
+                </button>
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+</div>
+
+<!-- ═══ BETEILIGTER MODAL ═══ -->
+<sc-if value="{{ showBeteiligterModal }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeBeteiligterBackdrop }}" data-backdrop="1" style="position:fixed; inset:0; background:rgba(26,25,22,0.42); display:flex; align-items:center; justify-content:center; z-index:50;">
+    <div style="background:#fff; border-radius:14px; width:440px; max-width:92vw; padding:24px 26px; box-shadow:0 24px 48px rgba(0,0,0,0.18);">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="width:38px; height:38px; border-radius:9px; background:{{ btColor }}; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:#fff;">{{ btInitial }}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:17px; font-weight:600; color:#1a1916; letter-spacing:-0.2px;">{{ btTitle }}</div>
+          <div style="font-size:12px; color:#9b9891; margin-top:2px;">Beteiligter Stammdaten</div>
+        </div>
+        <button onClick="{{ closeBeteiligter }}" style="color:#9b9891; padding:6px; border-radius:6px;" style-hover="background:#f0efec; color:#1a1916">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <datalist id="dc-beteiligte-name-list">
+        <sc-for list="{{ btNameOptions }}" as="opt">
+          <option value="{{ opt.value }}"></option>
+        </sc-for>
+      </datalist>
+      <div style="display:flex; flex-direction:column; gap:14px; max-height:55vh; overflow-y:auto; padding-right:4px;">
+        <div>
+          <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">Name</div>
+          <input list="dc-beteiligte-name-list" value="{{ btName }}" onInput="{{ updateBeteiligterField }}" data-field="name" data-scope="top" placeholder="Eindeutiger Name" style="width:100%; padding:7px 10px; border:1px solid {{ btNameBorder }}; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+          <sc-if value="{{ btHasNameError }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:11px; color:#be123c; margin-top:4px;">{{ btNameError }}</div>
+          </sc-if>
+        </div>
+
+        <sc-for list="{{ btSchemaCats }}" as="cat">
+          <div>
+            <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; padding-bottom:6px; border-bottom:1px solid #f0efec; margin-bottom:8px;">{{ cat.title }}</div>
+            <sc-for list="{{ cat.fields }}" as="f">
+              <div style="margin-bottom:8px;">
+                <div style="font-size:11px; color:#9b9891; margin-bottom:4px;">{{ f.label }}</div>
+                <input value="{{ f.value }}" onInput="{{ updateBeteiligterField }}" data-field="{{ f.key }}" data-scope="data" style="width:100%; padding:7px 10px; border:1px solid #e8e7e3; border-radius:7px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+
+        <div>
+          <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; padding-bottom:6px; border-bottom:1px solid #f0efec; margin-bottom:8px;">Weitere Felder</div>
+          <sc-for list="{{ btCustomFields }}" as="cf">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <input value="{{ cf.label }}" onInput="{{ updateBeteiligterCustomField }}" data-id="{{ cf.id }}" data-attr="label" placeholder="Feldname" style="width:148px; flex-shrink:0; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:12.5px; color:#1a1916; font-family:inherit; outline:none;" />
+              <input value="{{ cf.value }}" onInput="{{ updateBeteiligterCustomField }}" data-id="{{ cf.id }}" data-attr="value" placeholder="Wert" style="flex:1; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              <button onClick="{{ deleteBeteiligterCustomField }}" data-id="{{ cf.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </sc-for>
+          <button onClick="{{ addBeteiligterCustomField }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; margin-top:4px; border-radius:5px; font-size:12px; color:#9b9891;" style-hover="background:#f0efec; color:#1a1916">
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Feld hinzufügen
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:22px; padding-top:16px; border-top:1px solid #f0efec;">
+        <sc-if value="{{ btCanDelete }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ deleteBeteiligter }}" style="padding:7px 14px; border-radius:7px; font-size:13px; font-weight:500; color:#be123c;" style-hover="background:rgba(190,18,60,0.08)">Aus Mandant entfernen</button>
+        </sc-if>
+        <sc-if value="{{ btIsNew }}" hint-placeholder-val="{{ true }}">
+          <span></span>
+        </sc-if>
+        <div style="display:flex; gap:8px;">
+          <button onClick="{{ closeBeteiligter }}" style="padding:7px 14px; border-radius:7px; font-size:13px; color:#37352e;" style-hover="background:#f0efec">Abbrechen</button>
+          <button onClick="{{ saveBeteiligter }}" style="padding:7px 14px; border-radius:7px; background:#1a1916; color:#f7f6f3; font-size:13px; font-weight:500;" style-hover="background:#37352e">{{ btSaveLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ═══ SETTINGS MODAL ═══ -->
+<sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSettingsBackdrop }}" data-backdrop="1" style="position:fixed; inset:0; background:rgba(26,25,22,0.42); display:flex; align-items:center; justify-content:center; z-index:50;">
+    <div style="background:#fff; border-radius:14px; width:620px; max-width:94vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 24px 48px rgba(0,0,0,0.18); overflow:hidden;">
+      <div style="display:flex; align-items:center; gap:12px; padding:20px 26px 14px; border-bottom:1px solid #f0efec; flex-shrink:0;">
+        <div style="flex:1;">
+          <div style="font-size:17px; font-weight:600; color:#1a1916; letter-spacing:-0.2px;">Einstellungen</div>
+          <div style="font-size:12px; color:#9b9891; margin-top:2px;">Vault: {{ settingsVaultPath }}</div>
+        </div>
+        <button onClick="{{ closeSettings }}" style="color:#9b9891; padding:6px; border-radius:6px;" style-hover="background:#f0efec; color:#1a1916">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:flex-end; gap:0; padding:0 26px; border-bottom:1px solid #f0efec; flex-shrink:0;">
+        <button onClick="{{ switchSettingsTab }}" data-id="standard" style="padding:9px 14px 11px; font-size:13.5px; font-weight:{{ stTabStandardWeight }}; color:{{ stTabStandardColor }}; border-bottom:2px solid {{ stTabStandardBorder }}; margin-bottom:-1px; background:transparent; border-radius:0;" style-hover="color:#37352e">Standardwerte</button>
+        <button onClick="{{ switchSettingsTab }}" data-id="stammdaten" style="padding:9px 14px 11px; font-size:13.5px; font-weight:{{ stTabStammdatenWeight }}; color:{{ stTabStammdatenColor }}; border-bottom:2px solid {{ stTabStammdatenBorder }}; margin-bottom:-1px; background:transparent; border-radius:0;" style-hover="color:#37352e">Stammdaten-Felder</button>
+        <button onClick="{{ switchSettingsTab }}" data-id="beteiligte" style="padding:9px 14px 11px; font-size:13.5px; font-weight:{{ stTabBeteiligteWeight }}; color:{{ stTabBeteiligteColor }}; border-bottom:2px solid {{ stTabBeteiligteBorder }}; margin-bottom:-1px; background:transparent; border-radius:0;" style-hover="color:#37352e">Beteiligten-Felder</button>
+      </div>
+
+      <div style="padding:22px 26px; overflow-y:auto;">
+        <sc-if value="{{ stShowStandard }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; margin-bottom:10px;">Zeiterfassung</div>
+
+          <div style="display:flex; align-items:center; min-height:38px; padding:0 4px; gap:12px;">
+            <span style="width:200px; flex-shrink:0; font-size:13px; color:#a09d97;">Standard-Minuten</span>
+            <input type="number" min="0" value="{{ stDefMin }}" onInput="{{ updateSetting }}" data-field="defaultZeitMinuten" style="flex:1; max-width:200px; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+          </div>
+
+          <div style="display:flex; align-items:center; min-height:38px; padding:0 4px; gap:12px;">
+            <span style="width:200px; flex-shrink:0; font-size:13px; color:#a09d97;">Standard-Status</span>
+            <select value="{{ stDefStatus }}" onChange="{{ updateSetting }}" data-field="defaultZeitStatus" style="flex:1; max-width:200px; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;">
+              <option value="Offen">Offen</option>
+              <option value="Abgerechnet">Abgerechnet</option>
+              <option value="Bezahlt">Bezahlt</option>
+            </select>
+          </div>
+
+          <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; margin:24px 0 10px;">Standard-Beteiligte</div>
+          <div style="font-size:12px; color:#9b9891; margin-bottom:10px;">Diese Namen erscheinen als Vorschläge im Beteiligten-Feld der Zeiterfassung.</div>
+
+          <sc-for list="{{ stDefBeteiligte }}" as="b">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <input value="{{ b.role }}" onInput="{{ updateDefBeteiligter }}" data-id="{{ b.id }}" data-attr="role" placeholder="Rolle (z. B. Notar)" style="width:160px; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              <input value="{{ b.name }}" onInput="{{ updateDefBeteiligter }}" data-id="{{ b.id }}" data-attr="name" placeholder="Name" style="flex:1; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              <button onClick="{{ deleteDefBeteiligter }}" data-id="{{ b.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </sc-for>
+          <button onClick="{{ addDefBeteiligter }}" style="display:flex; align-items:center; gap:5px; padding:6px 10px; margin-top:4px; border-radius:5px; font-size:12px; color:#9b9891;" style-hover="background:#f0efec; color:#1a1916">
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Eintrag hinzufügen
+          </button>
+
+          <div style="font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#b0aca5; margin:24px 0 10px;">Tätigkeiten-Vorlagen</div>
+          <div style="font-size:12px; color:#9b9891; margin-bottom:10px;">Diese erscheinen als Vorlage in der Zeiterfassung. Typ „Kosten" tauscht Minuten gegen Euro, Typ „Fahrt" ergänzt ein KM-Feld (Kosten = KM × Satz).</div>
+          <div style="display:grid; grid-template-columns:1fr 110px 110px 32px; gap:8px; padding:0 4px 6px; font-size:11px; font-weight:600; color:#b0aca5; letter-spacing:0.05em; text-transform:uppercase;">
+            <span>Name</span>
+            <span>Typ</span>
+            <span>Wert</span>
+            <span></span>
+          </div>
+          <sc-for list="{{ stDefTaetigkeiten }}" as="t">
+            <div style="display:grid; grid-template-columns:1fr 110px 110px 32px; gap:8px; margin-bottom:6px; align-items:center;">
+              <input value="{{ t.name }}" onInput="{{ updateDefTaetigkeit }}" data-id="{{ t.id }}" data-attr="name" placeholder="z. B. Brief lesen von" style="padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              <select value="{{ t.type }}" onChange="{{ updateDefTaetigkeit }}" data-id="{{ t.id }}" data-attr="type" style="padding:6px 8px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;">
+                <option value="minuten">Minuten</option>
+                <option value="kosten">Kosten (€)</option>
+                <option value="fahrt">Fahrt (KM)</option>
+              </select>
+              <input value="{{ t.valueField }}" onInput="{{ updateDefTaetigkeit }}" data-id="{{ t.id }}" data-attr="value" placeholder="{{ t.valuePlaceholder }}" style="padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+              <button onClick="{{ deleteDefTaetigkeit }}" data-id="{{ t.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </sc-for>
+          <button onClick="{{ addDefTaetigkeit }}" style="display:flex; align-items:center; gap:5px; padding:6px 10px; margin-top:4px; border-radius:5px; font-size:12px; color:#9b9891;" style-hover="background:#f0efec; color:#1a1916">
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Tätigkeit hinzufügen
+          </button>
+
+        </sc-if>
+
+        <sc-if value="{{ stShowStammdaten }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px; color:#9b9891; margin-bottom:14px;">Felder, die im Stammdaten-Tab eines Mandanten angezeigt werden. Name und Status sind immer vorhanden.</div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <sc-for list="{{ stStammSchemaCats }}" as="cat">
+              <div>
+                <div style="font-size:11.5px; font-weight:600; color:#37352e; margin-bottom:6px;">{{ cat.title }}</div>
+                <sc-for list="{{ cat.fields }}" as="f">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+                    <input value="{{ f.label }}" onInput="{{ updateSchemaField }}" data-schema="stammdaten" data-cat="{{ cat.key }}" data-id="{{ f.id }}" data-attr="label" placeholder="Feldname" style="flex:1; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                    <input value="{{ f.key }}" onInput="{{ updateSchemaField }}" data-schema="stammdaten" data-cat="{{ cat.key }}" data-id="{{ f.id }}" data-attr="key" placeholder="Schlüssel (intern)" style="width:200px; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:12px; color:#6b6863; font-family:ui-monospace,monospace; outline:none;" />
+                    <button onClick="{{ deleteSchemaField }}" data-schema="stammdaten" data-cat="{{ cat.key }}" data-id="{{ f.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </sc-for>
+                <button onClick="{{ addSchemaField }}" data-schema="stammdaten" data-cat="{{ cat.key }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; margin-top:2px; border-radius:5px; font-size:12px; color:#9b9891;" style-hover="background:#f0efec; color:#1a1916">
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  Feld hinzufügen
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ stShowBeteiligte }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px; color:#9b9891; margin-bottom:14px;">Felder, die im Beteiligten-Dialog angezeigt werden. Name ist immer vorhanden und dient als eindeutiger Schlüssel über alle Mandanten hinweg.</div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <sc-for list="{{ stBetSchemaCats }}" as="cat">
+              <div>
+                <div style="font-size:11.5px; font-weight:600; color:#37352e; margin-bottom:6px;">{{ cat.title }}</div>
+                <sc-for list="{{ cat.fields }}" as="f">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+                    <input value="{{ f.label }}" onInput="{{ updateSchemaField }}" data-schema="beteiligte" data-cat="{{ cat.key }}" data-id="{{ f.id }}" data-attr="label" placeholder="Feldname" style="flex:1; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:13px; color:#1a1916; font-family:inherit; outline:none;" />
+                    <input value="{{ f.key }}" onInput="{{ updateSchemaField }}" data-schema="beteiligte" data-cat="{{ cat.key }}" data-id="{{ f.id }}" data-attr="key" placeholder="Schlüssel (intern)" style="width:200px; padding:6px 10px; border:1px solid #e8e7e3; border-radius:6px; background:#fff; font-size:12px; color:#6b6863; font-family:ui-monospace,monospace; outline:none;" />
+                    <button onClick="{{ deleteSchemaField }}" data-schema="beteiligte" data-cat="{{ cat.key }}" data-id="{{ f.id }}" style="color:#c2bfb8; padding:6px; border-radius:5px;" style-hover="background:#f0efec; color:#be123c">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6 5V3.5h4V5M5 5l1 8h4l1-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </sc-for>
+                <button onClick="{{ addSchemaField }}" data-schema="beteiligte" data-cat="{{ cat.key }}" style="display:flex; align-items:center; gap:5px; padding:5px 10px; margin-top:2px; border-radius:5px; font-size:12px; color:#9b9891;" style-hover="background:#f0efec; color:#1a1916">
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  Feld hinzufügen
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:14px 26px; border-top:1px solid #f0efec; flex-shrink:0;">
+        <button onClick="{{ closeSettings }}" style="padding:7px 14px; border-radius:7px; background:#1a1916; color:#f7f6f3; font-size:13px; font-weight:500;" style-hover="background:#37352e">Fertig</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 800 }
+}">
+const DEFAULT_CLIENTS = [
+    {
+      id: 'c1', name: 'Mustermann GmbH', initial: 'MG', color: '#1d4ed8',
+      nummer: 'M-2024-001', rechtsform: 'GmbH', branche: 'Handel & Vertrieb',
+      status: 'aktiv', aktenzeichen: 'AZ-2024-MG-001',
+      strasse: 'Musterstraße 12', plzOrt: '80331 München',
+      email: 'kontakt@mustermann.de', telefon: '+49 89 123 456 78', website: 'www.mustermann.de',
+      steuernummer: '143/231/12345', ustIdNr: 'DE123456789',
+      hrNummer: 'HRB 12345', registergericht: 'München',
+      notizen: 'Erbrechtsache – läuft bis Ende 2025. Frist beachten.',
+      letzterKontakt: '29.06.2025',
+      beteiligte: [
+        { role: 'Bank',          initial: 'SK', name: 'Sparkasse München',     kontakt: 'Herr T. Müller',    email: 'mueller@sparkasse.de',     strasse: 'Sendlinger-Tor-Platz 1', plzOrt: '80336 München', color: '#1d4ed8', bgLight: 'rgba(29,78,216,0.09)'  },
+        { role: 'Notar',         initial: 'NO', name: 'Dr. Schmitt & Partner', kontakt: 'Dr. Anna Schmitt',  email: 'kanzlei@schmitt-notar.de', strasse: 'Maximilianstraße 18',    plzOrt: '80539 München', color: '#166534', bgLight: 'rgba(22,101,52,0.09)'  },
+        { role: 'Steuerberater', initial: 'HF', name: 'StB Hofmann GmbH',      kontakt: 'Franz Hofmann',     email: 'hofmann@stb-muc.de',       strasse: 'Leopoldstraße 14',       plzOrt: '80802 München', color: '#7c3aed', bgLight: 'rgba(124,58,237,0.09)' },
+        { role: 'Erbe',          initial: 'KM', name: 'Klaus Mustermann',      kontakt: 'Sohn des Mandanten',email: 'k.mustermann@mail.de',     strasse: 'Lindwurmstraße 88',      plzOrt: '80337 München', color: '#b45309', bgLight: 'rgba(180,83,9,0.09)'   },
+        { role: 'Gegenseite',    initial: 'RW', name: 'RA Dr. R. Wagner',      kontakt: 'Rechtsanwalt',      email: 'wagner@ra-wagner.de',      strasse: 'Promenadeplatz 9',       plzOrt: '80333 München', color: '#be123c', bgLight: 'rgba(190,18,60,0.09)'  },
+      ],
+      zeiteintraege: [
+        { datum: '29.06.2025', beschreibung: 'Beratungsgespräch Erbrecht',  dauer: '2h 30', statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)',  statusLabel: 'Abgerechnet' },
+        { datum: '27.06.2025', beschreibung: 'Vertragsprüfung',              dauer: '1h 45', statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)',   statusLabel: 'Offen'       },
+        { datum: '26.06.2025', beschreibung: 'Schriftsatz vorbereiten',      dauer: '3h 15', statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)',   statusLabel: 'Offen'       },
+      ],
+      rechnungen: [
+        { nr: 'RE-2025-041', datum: '01.06.2025', betrag: '2.450,00', statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)',  statusLabel: 'Bezahlt'    },
+        { nr: 'RE-2025-042', datum: '10.06.2025', betrag: '1.890,00', statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)',   statusLabel: 'Offen'      },
+        { nr: 'RE-2025-038', datum: '15.05.2025', betrag: '3.200,00', statusColor: '#be123c', statusBg: 'rgba(190,18,60,0.09)',  statusLabel: 'Überfällig' },
+      ],
+    },
+    {
+      id: 'c2', name: 'Schmidt & Co. KG', initial: 'SC', color: '#166534',
+      nummer: 'M-2024-002', rechtsform: 'KG', branche: 'Immobilien',
+      status: 'aktiv', aktenzeichen: 'AZ-2024-SK-002',
+      strasse: 'Hauptstraße 44', plzOrt: '10115 Berlin',
+      email: 'info@schmidt-kg.de', telefon: '+49 30 987 654 32', website: 'www.schmidt-kg.de',
+      steuernummer: '22/345/67890', ustIdNr: 'DE987654321',
+      hrNummer: 'HRA 54321', registergericht: 'Berlin',
+      notizen: 'Immobilientransaktion läuft bis Ende Q3 2025.',
+      letzterKontakt: '27.06.2025',
+      beteiligte: [
+        { role: 'Bank',     initial: 'DB', name: 'Deutsche Bank Berlin',  kontakt: 'Fr. B. Liese',  email: 'liese@db.de',          strasse: 'Unter den Linden 13', plzOrt: '10117 Berlin', color: '#1d4ed8', bgLight: 'rgba(29,78,216,0.09)'  },
+        { role: 'Makler',   initial: 'JH', name: 'Jonas Hering Immo',     kontakt: 'Jonas Hering',  email: 'j.hering@immo.de',     strasse: 'Friedrichstraße 100', plzOrt: '10117 Berlin', color: '#b45309', bgLight: 'rgba(180,83,9,0.09)'   },
+        { role: 'Gutachter',initial: 'GS', name: 'Gutachterbüro Stein',   kontakt: 'H. Stein',      email: 'stein@gutachter.de',   strasse: 'Kurfürstendamm 234',  plzOrt: '10719 Berlin', color: '#7c3aed', bgLight: 'rgba(124,58,237,0.09)' },
+      ],
+      zeiteintraege: [
+        { datum: '27.06.2025', beschreibung: 'Kaufvertrag prüfen',   dauer: '4h 00', statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)',  statusLabel: 'Offen'       },
+        { datum: '24.06.2025', beschreibung: 'Mandantengespräch',    dauer: '1h 15', statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)', statusLabel: 'Abgerechnet' },
+      ],
+      rechnungen: [
+        { nr: 'RE-2025-039', datum: '20.05.2025', betrag: '980,00',   statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)', statusLabel: 'Bezahlt' },
+        { nr: 'RE-2025-043', datum: '20.06.2025', betrag: '1.650,00', statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)',  statusLabel: 'Offen'   },
+      ],
+    },
+  ];
+
+const BETEILIGTE_PALETTE = [
+  { color: '#1d4ed8', bgLight: 'rgba(29,78,216,0.09)' },
+  { color: '#166534', bgLight: 'rgba(22,101,52,0.09)' },
+  { color: '#7c3aed', bgLight: 'rgba(124,58,237,0.09)' },
+  { color: '#b45309', bgLight: 'rgba(180,83,9,0.09)'  },
+  { color: '#be123c', bgLight: 'rgba(190,18,60,0.09)' },
+  { color: '#0f766e', bgLight: 'rgba(15,118,110,0.09)' },
+];
+
+function uid(prefix) {
+  return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+function parseDauerToMin(s) {
+  if (typeof s === 'number') return s;
+  if (!s) return 0;
+  const m = String(s).match(/(\d+)\s*h\s*(\d+)/);
+  if (m) return (+m[1]) * 60 + (+m[2]);
+  const m2 = String(s).match(/(\d+)\s*min/i);
+  if (m2) return +m2[1];
+  const n = parseInt(s, 10);
+  return isNaN(n) ? 0 : n;
+}
+
+function fmtDateDE(iso) {
+  if (!iso) return '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(iso)) {
+    const [y, mo, d] = iso.split('-');
+    return d + '.' + mo + '.' + y;
+  }
+  return iso;
+}
+
+function fmtDateISO(de) {
+  if (!de) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(de)) return de;
+  const m = String(de).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  return '';
+}
+
+const STAMM_LEGACY_KEYS = ['nummer','rechtsform','branche','aktenzeichen','strasse','plzOrt','email','telefon','website','steuernummer','ustIdNr','hrNummer','registergericht','letzterKontakt'];
+const BETEILIGTER_LEGACY_KEYS = ['role','kontakt','email','strasse','plzOrt'];
+
+function makeInitial(name) {
+  return (name || '?').split(/\s+/).map(s => s[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?';
+}
+
+function normalizeName(s) {
+  return (s || '').trim().toLowerCase();
+}
+
+function normalizeClient(cl, store, schema) {
+  const c = { ...cl };
+  c.id = c.id || uid('c');
+  c.data = c.data && typeof c.data === 'object' ? { ...c.data } : {};
+  // migrate legacy top-level keys → data
+  for (const k of STAMM_LEGACY_KEYS) {
+    if (c[k] != null && c.data[k] == null) c.data[k] = c[k];
+    delete c[k];
+  }
+  // migrate legacy customFields → data, and add their fields to schema if not present
+  if (c.customFields && typeof c.customFields === 'object') {
+    for (const cat of ['basis','kontakt','steuer']) {
+      const arr = c.customFields[cat] || [];
+      for (const f of arr) {
+        if (!f.label) continue;
+        const key = 'cf_' + f.label.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        c.data[key] = f.value || '';
+        if (schema) {
+          const list = schema[cat] = schema[cat] || [];
+          if (!list.some(x => x.key === key)) list.push({ id: uid('sf'), key, label: f.label });
+        }
+      }
+    }
+    delete c.customFields;
+  }
+  // beteiligte: convert legacy embedded objects to refs in global store
+  c.beteiligteRefs = Array.isArray(c.beteiligteRefs) ? c.beteiligteRefs.slice() : [];
+  if (Array.isArray(c.beteiligte)) {
+    c.beteiligte.forEach((p, i) => {
+      if (!p || !p.name) return;
+      const existing = findBeteiligterByName(store, p.name);
+      let bt;
+      if (existing) {
+        bt = existing;
+      } else {
+        const pal = BETEILIGTE_PALETTE[store.length % BETEILIGTE_PALETTE.length];
+        bt = {
+          id: p.id || uid('bt'),
+          name: p.name,
+          initial: p.initial || makeInitial(p.name),
+          color: p.color || pal.color,
+          bgLight: p.bgLight || pal.bgLight,
+          data: {},
+        };
+        for (const k of BETEILIGTER_LEGACY_KEYS) if (p[k] != null) bt.data[k] = p[k];
+        store.push(bt);
+      }
+      if (!c.beteiligteRefs.includes(bt.id)) c.beteiligteRefs.push(bt.id);
+    });
+    delete c.beteiligte;
+  }
+  c.zeiteintraege = (c.zeiteintraege || []).map(z => {
+    const type = z.type === 'kosten' || z.type === 'fahrt' ? z.type : 'minuten';
+    const min = z.minuten != null ? +z.minuten : parseDauerToMin(z.dauer);
+    return {
+      id: z.id || uid('z'),
+      datum: z.datum || '',
+      beschreibung: z.beschreibung || '',
+      beteiligter: z.beteiligter || '',
+      notizen: z.notizen || '',
+      type,
+      minuten: type === 'minuten' ? (min || 0) : 0,
+      kosten:  type === 'minuten' ? 0 : (+z.kosten || 0),
+      km:      type === 'fahrt'   ? (+z.km || 0) : 0,
+      taetigkeitId: z.taetigkeitId || '',
+      statusColor: z.statusColor || '#b45309',
+      statusBg: z.statusBg || 'rgba(180,83,9,0.09)',
+      statusLabel: z.statusLabel || 'Offen',
+    };
+  });
+  c.rechnungen = c.rechnungen || [];
+  return c;
+}
+
+function findBeteiligterByName(store, name) {
+  const norm = normalizeName(name);
+  if (!norm) return null;
+  return store.find(b => normalizeName(b.name) === norm) || null;
+}
+
+const BETEILIGTER_TOP_LEVEL_DATA = ['role','kontakt','email','strasse','plzOrt'];
+
+const BETEILIGTE_SEED_ADDRESSES = {
+  'sparkasse münchen':       { strasse: 'Sendlinger-Tor-Platz 1', plzOrt: '80336 München' },
+  'dr. schmitt & partner':   { strasse: 'Maximilianstraße 18',    plzOrt: '80539 München' },
+  'stb hofmann gmbh':        { strasse: 'Leopoldstraße 14',       plzOrt: '80802 München' },
+  'klaus mustermann':        { strasse: 'Lindwurmstraße 88',      plzOrt: '80337 München' },
+  'ra dr. r. wagner':        { strasse: 'Promenadeplatz 9',       plzOrt: '80333 München' },
+  'deutsche bank berlin':    { strasse: 'Unter den Linden 13',    plzOrt: '10117 Berlin'  },
+  'jonas hering immo':       { strasse: 'Friedrichstraße 100',    plzOrt: '10117 Berlin'  },
+  'gutachterbüro stein':     { strasse: 'Kurfürstendamm 234',     plzOrt: '10719 Berlin'  },
+};
+
+function normalizeBeteiligter(b, palIdx) {
+  const pal = BETEILIGTE_PALETTE[(palIdx ?? 0) % BETEILIGTE_PALETTE.length];
+  const out = { ...b };
+  out.id = out.id || uid('bt');
+  out.name = out.name || '';
+  out.initial = out.initial || makeInitial(out.name);
+  out.color = out.color || pal.color;
+  out.bgLight = out.bgLight || pal.bgLight;
+  out.data = out.data && typeof out.data === 'object' ? { ...out.data } : {};
+  // migrate legacy top-level keys
+  for (const k of BETEILIGTER_TOP_LEVEL_DATA) {
+    if (out[k] != null && out.data[k] == null) out.data[k] = out[k];
+    delete out[k];
+  }
+  // ad-hoc per-beteiligter fields
+  out.customFields = Array.isArray(out.customFields) ? out.customFields.map(f => ({
+    id: f.id || uid('bcf'), label: f.label || '', value: f.value || '',
+  })) : [];
+  // one-shot address seed for known names (only fills if blank)
+  const seed = BETEILIGTE_SEED_ADDRESSES[normalizeName(out.name)];
+  if (seed) {
+    if (!out.data.strasse) out.data.strasse = seed.strasse;
+    if (!out.data.plzOrt)  out.data.plzOrt  = seed.plzOrt;
+  }
+  return out;
+}
+
+function normalizeStore(list) {
+  const out = (list || []).map((b, i) => normalizeBeteiligter(b, i));
+  // dedupe by normalized name
+  const seen = new Map();
+  for (const b of out) {
+    const key = normalizeName(b.name);
+    if (!key) continue;
+    if (seen.has(key)) {
+      // merge data into existing
+      const ex = seen.get(key);
+      Object.assign(ex.data, b.data);
+    } else {
+      seen.set(key, b);
+    }
+  }
+  return [...seen.values()];
+}
+
+const LEGACY_STAMM_BASIS = [
+  { key: 'nummer',       label: 'Mandantennummer' },
+  { key: 'rechtsform',   label: 'Rechtsform' },
+  { key: 'branche',      label: 'Branche' },
+  { key: 'aktenzeichen', label: 'Aktenzeichen' },
+];
+const LEGACY_STAMM_KONTAKT = [
+  { key: 'strasse', label: 'Straße & Nr.' },
+  { key: 'plzOrt',  label: 'PLZ & Ort' },
+  { key: 'email',   label: 'E-Mail' },
+  { key: 'telefon', label: 'Telefon' },
+  { key: 'website', label: 'Website' },
+];
+const LEGACY_STAMM_STEUER = [
+  { key: 'steuernummer',    label: 'Steuernummer' },
+  { key: 'ustIdNr',         'label': 'USt-IdNr.' },
+  { key: 'hrNummer',        label: 'HR-Nummer' },
+  { key: 'registergericht', label: 'Registergericht' },
+];
+const LEGACY_BET_BASIS = [
+  { key: 'role', label: 'Rolle' },
+];
+const LEGACY_BET_KONTAKT = [
+  { key: 'kontakt', label: 'Kontaktperson' },
+  { key: 'email',   label: 'E-Mail' },
+  { key: 'strasse', label: 'Straße & Nr.' },
+  { key: 'plzOrt',  label: 'PLZ & Ort' },
+];
+
+const DEFAULT_TAETIGKEITEN = [
+  { id: 'tk-brief-lesen',  name: 'Brief lesen von',    type: 'minuten', defaultMinuten: 15 },
+  { id: 'tk-brief-schr',   name: 'Brief schreiben an', type: 'minuten', defaultMinuten: 15 },
+  { id: 'tk-besichtigung', name: 'Besichtigung',       type: 'minuten', defaultMinuten: 60 },
+  { id: 'tk-aussentermin', name: 'Außentermin',        type: 'minuten', defaultMinuten: 60 },
+  { id: 'tk-telefonat',    name: 'Telefonat mit',      type: 'minuten', defaultMinuten: 15 },
+  { id: 'tk-porto',        name: 'Porto',              type: 'kosten', defaultKosten: 0 },
+  { id: 'tk-telefonkst',   name: 'Telefonkosten',      type: 'kosten', defaultKosten: 0 },
+  { id: 'tk-fahrt',        name: 'Fahrtkosten',        type: 'fahrt',  kmRate: 0.42 },
+];
+
+function normalizeTaetigkeit(t) {
+  const type = t.type === 'kosten' || t.type === 'fahrt' ? t.type : 'minuten';
+  const out = { id: t.id || uid('tk'), name: t.name || '', type };
+  if (type === 'minuten') out.defaultMinuten = +t.defaultMinuten || 0;
+  if (type === 'kosten')  out.defaultKosten  = +t.defaultKosten  || 0;
+  if (type === 'fahrt')   out.kmRate = (t.kmRate != null ? +t.kmRate : 0.42);
+  return out;
+}
+
+const DEFAULT_SETTINGS = {
+  defaultZeitMinuten: 15,
+  defaultZeitStatus: 'Offen',
+  defaultBeteiligte: [],
+  taetigkeiten: DEFAULT_TAETIGKEITEN.map(normalizeTaetigkeit),
+  letterhead: { anschrift: '', signatur: '', signaturImage: '' },
+  stammdatenSchema: {
+    basis:   LEGACY_STAMM_BASIS.map(f =>   ({ id: uid('sf'), key: f.key, label: f.label })),
+    kontakt: LEGACY_STAMM_KONTAKT.map(f => ({ id: uid('sf'), key: f.key, label: f.label })),
+    steuer:  LEGACY_STAMM_STEUER.map(f =>  ({ id: uid('sf'), key: f.key, label: f.label })),
+  },
+  beteiligteSchema: {
+    basis:   LEGACY_BET_BASIS.map(f =>   ({ id: uid('bf'), key: f.key, label: f.label })),
+    kontakt: LEGACY_BET_KONTAKT.map(f => ({ id: uid('bf'), key: f.key, label: f.label })),
+  },
+};
+
+function ensureFieldKey(f, prefix) {
+  const out = { ...f };
+  out.id = out.id || uid('sf');
+  out.label = out.label || '';
+  if (!out.key || !out.key.trim()) {
+    out.key = (prefix || 'f') + '_' + (out.label ? out.label.toLowerCase().replace(/[^a-z0-9]+/g, '_') : Math.random().toString(36).slice(2, 7));
+  }
+  return out;
+}
+
+function normalizeSchema(schema, fallback, prefix) {
+  const out = {};
+  const cats = Object.keys(fallback);
+  for (const cat of cats) {
+    const incoming = (schema && schema[cat]) || [];
+    out[cat] = incoming.length ? incoming.map(f => ensureFieldKey(f, prefix)) : fallback[cat].map(f => ensureFieldKey(f, prefix));
+  }
+  return out;
+}
+
+function normalizeSettings(s) {
+  const out = { ...DEFAULT_SETTINGS, ...(s || {}) };
+  out.defaultBeteiligte = (out.defaultBeteiligte || []).map(b => ({
+    id: b.id || uid('db'), role: b.role || '', name: b.name || '',
+  }));
+  out.taetigkeiten = Array.isArray(out.taetigkeiten) && out.taetigkeiten.length
+    ? out.taetigkeiten.map(normalizeTaetigkeit)
+    : DEFAULT_TAETIGKEITEN.map(normalizeTaetigkeit);
+  out.letterhead = {
+    anschrift:     (out.letterhead && out.letterhead.anschrift)     || '',
+    signatur:      (out.letterhead && out.letterhead.signatur)      || '',
+    signaturImage: (out.letterhead && out.letterhead.signaturImage) || '',
+  };
+  out.stammdatenSchema = normalizeSchema(out.stammdatenSchema, DEFAULT_SETTINGS.stammdatenSchema, 'st');
+  out.beteiligteSchema = normalizeSchema(out.beteiligteSchema, DEFAULT_SETTINGS.beteiligteSchema, 'bt');
+  return out;
+}
+
+function statusStyleFor(label) {
+  if (label === 'Bezahlt')     return { statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)' };
+  if (label === 'Abgerechnet') return { statusColor: '#166534', statusBg: 'rgba(22,101,52,0.09)' };
+  if (label === 'Überfällig')  return { statusColor: '#be123c', statusBg: 'rgba(190,18,60,0.09)' };
+  return { statusColor: '#b45309', statusBg: 'rgba(180,83,9,0.09)' };
+}
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+const DEFAULT_TEMPLATES = [
+  {
+    id: 'tpl-aktenanlage',
+    name: 'Aktenanlage – Bestätigung',
+    type: 'mail',
+    subject: 'Aktenanlage – {name}',
+    body: 'Sehr geehrte/r {name},\n\nwir bestätigen den Eingang Ihrer Unterlagen. Ihr Mandat wird unter der Mandantennummer {nummer} geführt.\n\nMit freundlichen Grüßen',
+  },
+  {
+    id: 'tpl-terminbestaetigung',
+    name: 'Terminbestätigung',
+    type: 'mail',
+    subject: 'Terminbestätigung – {name}',
+    body: 'Sehr geehrte/r {name},\n\nhiermit bestätigen wir Ihren Termin in unserer Kanzlei.\n\nMit freundlichen Grüßen',
+  },
+  {
+    id: 'tpl-mahnung',
+    name: 'Zahlungserinnerung',
+    type: 'brief',
+    subject: 'Zahlungserinnerung – {nummer}',
+    body: 'Sehr geehrte/r {name},\n\nleider konnten wir bislang keinen Zahlungseingang zu Ihrer Rechnung feststellen. Wir bitten um zeitnahe Begleichung.\n\nMit freundlichen Grüßen',
+  },
+];
+
+function normalizeTemplate(t) {
+  return {
+    id: t.id || uid('tpl'),
+    name: t.name || 'Vorlage',
+    type: t.type === 'brief' ? 'brief' : 'mail',
+    subject: t.subject || '',
+    body: t.body || '',
+  };
+}
+
+function buildRecipientForClient(c, type) {
+  if (!c) return '';
+  const data = c.data || {};
+  if (type === 'mail') return data.email || '';
+  const lines = [c.name, data.strasse || '', data.plzOrt || ''].filter(s => s && String(s).trim());
+  return lines.join('\n');
+}
+
+function buildRecipientForBeteiligter(b, type) {
+  if (!b) return '';
+  const data = b.data || {};
+  if (type === 'mail') return data.email || '';
+  const lines = [b.name, data.strasse || '', data.plzOrt || ''].filter(s => s && String(s).trim());
+  return lines.join('\n');
+}
+
+function applyTemplatePlaceholders(text, client) {
+  if (!text || !client) return text || '';
+  const data = client.data || {};
+  return text.replace(/\{([a-zA-Z_][\w]*)\}/g, (m, k) => {
+    if (k === 'name')   return client.name || '';
+    if (k === 'status') return client.status || '';
+    if (data[k] != null) return String(data[k]);
+    return m;
+  });
+}
+
+class Component extends DCLogic {
+
+  clients = [];
+
+  settings = normalizeSettings({});
+  beteiligteStore = [];
+  templates = [];
+
+  state = {
+    view: 'dashboard',
+    listFilter: 'alle',
+    selectedClientId: null,
+    activeTab: 'stammdaten',
+    activeNav: 'dashboard',
+    vaultReady: false,
+    editMode: false,
+    beteiligterEditing: null,
+    zfDatum: todayISO(),
+    zfBeschreibung: '',
+    zfBeteiligter: '',
+    zfNotizen: '',
+    zfMinuten: '',
+    zfKosten: '',
+    zfKm: '',
+    zfTaetigkeitId: '',
+    zfType: 'minuten',
+    zeitSortDir: 'desc',
+    showSettings: false,
+    settingsTab: 'standard',
+    settingsVaultPath: '',
+    briefTemplateId: '',
+    briefBeteiligterId: '',
+    briefType: 'mail',
+    briefRecipient: '',
+    briefSubject: '',
+    briefBody: '',
+    briefDirty: false,
+    briefStatus: '',
+  };
+
+  componentDidMount() {
+    const api = window.vaultAPI;
+    const bootstrap = async () => {
+      let settings = DEFAULT_SETTINGS;
+      let store = [];
+      let clients = DEFAULT_CLIENTS;
+      let templates = DEFAULT_TEMPLATES;
+      if (api) {
+        try { settings = await api.loadSettings(DEFAULT_SETTINGS); } catch {}
+        try { store = await api.loadBeteiligte(); } catch {}
+        try { clients = await api.loadClients(DEFAULT_CLIENTS); } catch {}
+        try { templates = await api.loadTemplates(DEFAULT_TEMPLATES); } catch {}
+        if (api.getVaultPath) {
+          api.getVaultPath().then(p => this.setState({ settingsVaultPath: p || '' }));
+        }
+      }
+      this.settings = normalizeSettings(settings);
+      this.beteiligteStore = normalizeStore(store);
+      this.templates = (Array.isArray(templates) && templates.length ? templates : DEFAULT_TEMPLATES).map(normalizeTemplate);
+      const src = Array.isArray(clients) && clients.length ? clients : DEFAULT_CLIENTS;
+      this.clients = src.map(cl => normalizeClient(cl, this.beteiligteStore, this.settings.stammdatenSchema));
+      this.persistAll();
+      this.setState({ vaultReady: true });
+    };
+    bootstrap();
+  }
+
+  persist() {
+    if (window.vaultAPI) window.vaultAPI.saveClients(this.clients);
+  }
+
+  persistSettings() {
+    if (window.vaultAPI) window.vaultAPI.saveSettings(this.settings);
+  }
+
+  persistStore() {
+    if (window.vaultAPI) window.vaultAPI.saveBeteiligte(this.beteiligteStore);
+  }
+
+  persistTemplates() {
+    if (window.vaultAPI) window.vaultAPI.saveTemplates(this.templates);
+  }
+
+  persistAll() {
+    this.persist();
+    this.persistSettings();
+    this.persistStore();
+    this.persistTemplates();
+  }
+
+  getBeteiligterById(id) {
+    return this.beteiligteStore.find(b => b.id === id) || null;
+  }
+
+  selectedClient() {
+    return this.clients.find(c => c.id === this.state.selectedClientId) || null;
+  }
+
+  navTo = (e) => {
+    const id = e.currentTarget.dataset.id;
+    if (id === 'dashboard') {
+      this.setState({ view: 'dashboard', activeNav: 'dashboard', editMode: false });
+    } else if (id === 'aktiv') {
+      this.setState({ view: 'list', listFilter: 'aktiv', activeNav: 'aktiv', selectedClientId: null, editMode: false });
+    } else if (id === 'vorlagen') {
+      this.setState({ view: 'vorlagen', activeNav: 'vorlagen', selectedClientId: null, editMode: false });
+    } else {
+      this.setState({ view: 'list', listFilter: 'alle', activeNav: id, selectedClientId: null, editMode: false });
+    }
+  };
+
+  openClient = (e) => {
+    const id = e.currentTarget.dataset.id;
+    this.setState({ view: 'client', selectedClientId: id, activeTab: 'stammdaten', editMode: false });
+  };
+
+  addClient = () => {
+    const palette = ['#1d4ed8', '#166534', '#7c3aed', '#b45309', '#be123c', '#0f766e', '#9333ea', '#0369a1'];
+    const color = palette[this.clients.length % palette.length];
+    const client = normalizeClient({
+      id: uid('c'), name: 'Neuer Mandant', initial: 'NM', color,
+      status: 'aktiv', notizen: '',
+      data: {},
+      beteiligteRefs: [],
+      zeiteintraege: [],
+      rechnungen: [],
+    }, this.beteiligteStore, this.settings.stammdatenSchema);
+    this.clients.push(client);
+    this.persist();
+    this.setState({ view: 'client', selectedClientId: client.id, activeTab: 'stammdaten', editMode: true });
+  };
+
+  goBack = () => {
+    this.setState({ view: 'list', selectedClientId: null, editMode: false });
+  };
+
+  switchTab = (e) => {
+    this.setState({ activeTab: e.currentTarget.dataset.id, editMode: false });
+  };
+
+  toggleEdit = () => {
+    if (this.state.editMode) this.persist();
+    this.setState({ editMode: !this.state.editMode });
+  };
+
+  updateField = (e) => {
+    const field = e.currentTarget.dataset.field;
+    const value = e.currentTarget.value;
+    const c = this.selectedClient();
+    if (!c || !field) return;
+    if (field === 'name' || field === 'status' || field === 'color') {
+      c[field] = value;
+      if (field === 'name') c.initial = makeInitial(value);
+    } else {
+      c.data = c.data || {};
+      c.data[field] = value;
+    }
+    this.persist();
+    this.forceUpdate();
+  };
+
+  openBeteiligter = (e) => {
+    const id = e.currentTarget.dataset.id;
+    const c = this.selectedClient();
+    if (!c) return;
+    let draft;
+    if (id === 'new') {
+      const pal = BETEILIGTE_PALETTE[this.beteiligteStore.length % BETEILIGTE_PALETTE.length];
+      draft = { id: uid('bt'), name: '', initial: '?', color: pal.color, bgLight: pal.bgLight, data: {}, customFields: [], __isNew: true, __nameError: '' };
+    } else {
+      const p = this.getBeteiligterById(id);
+      if (!p) return;
+      draft = { ...p, data: { ...p.data }, customFields: (p.customFields || []).map(f => ({ ...f })), __isNew: false, __nameError: '' };
+    }
+    this.setState({ beteiligterEditing: draft });
+  };
+
+  closeBeteiligter = () => {
+    this.setState({ beteiligterEditing: null });
+  };
+
+  closeBeteiligterBackdrop = (e) => {
+    if (e.target === e.currentTarget) this.closeBeteiligter();
+  };
+
+  updateBeteiligterField = (e) => {
+    const field = e.currentTarget.dataset.field;
+    const scope = e.currentTarget.dataset.scope || 'data';
+    const value = e.currentTarget.value;
+    const cur = this.state.beteiligterEditing;
+    if (!cur) return;
+    const updated = { ...cur, data: { ...cur.data }, __nameError: '' };
+    if (scope === 'top') {
+      updated[field] = value;
+      if (field === 'name') updated.initial = makeInitial(value);
+    } else {
+      updated.data[field] = value;
+    }
+    this.setState({ beteiligterEditing: updated });
+  };
+
+  saveBeteiligter = () => {
+    const cur = this.state.beteiligterEditing;
+    const c = this.selectedClient();
+    if (!cur || !c) return;
+    const nameKey = normalizeName(cur.name);
+    if (!nameKey) {
+      this.setState({ beteiligterEditing: { ...cur, __nameError: 'Name ist erforderlich.' } });
+      return;
+    }
+    // collision check: another store entry with same name but different id
+    const collision = this.beteiligteStore.find(b => normalizeName(b.name) === nameKey && b.id !== cur.id);
+    if (collision) {
+      // link existing entry to client (instead of creating a duplicate)
+      if (cur.__isNew) {
+        if (!c.beteiligteRefs.includes(collision.id)) c.beteiligteRefs.push(collision.id);
+        this.persist();
+        this.setState({ beteiligterEditing: null });
+        return;
+      } else {
+        this.setState({ beteiligterEditing: { ...cur, __nameError: 'Name wird bereits verwendet.' } });
+        return;
+      }
+    }
+    const { __isNew, __nameError, ...persisted } = cur;
+    if (__isNew) {
+      this.beteiligteStore.push(persisted);
+      if (!c.beteiligteRefs.includes(persisted.id)) c.beteiligteRefs.push(persisted.id);
+    } else {
+      const idx = this.beteiligteStore.findIndex(b => b.id === persisted.id);
+      if (idx >= 0) this.beteiligteStore[idx] = persisted;
+    }
+    this.persistStore();
+    this.persist();
+    this.setState({ beteiligterEditing: null });
+  };
+
+  addBeteiligterCustomField = () => {
+    const cur = this.state.beteiligterEditing;
+    if (!cur) return;
+    const customFields = [...(cur.customFields || []), { id: uid('bcf'), label: '', value: '' }];
+    this.setState({ beteiligterEditing: { ...cur, customFields } });
+  };
+
+  updateBeteiligterCustomField = (e) => {
+    const { id, attr } = e.currentTarget.dataset;
+    const value = e.currentTarget.value;
+    const cur = this.state.beteiligterEditing;
+    if (!cur) return;
+    const customFields = (cur.customFields || []).map(f => f.id === id ? { ...f, [attr]: value } : f);
+    this.setState({ beteiligterEditing: { ...cur, customFields } });
+  };
+
+  deleteBeteiligterCustomField = (e) => {
+    const id = e.currentTarget.dataset.id;
+    const cur = this.state.beteiligterEditing;
+    if (!cur) return;
+    const customFields = (cur.customFields || []).filter(f => f.id !== id);
+    this.setState({ beteiligterEditing: { ...cur, customFields } });
+  };
+
+  deleteBeteiligter = () => {
+    const cur = this.state.beteiligterEditing;
+    const c = this.selectedClient();
+    if (!cur || !c) return;
+    c.beteiligteRefs = (c.beteiligteRefs || []).filter(id => id !== cur.id);
+    this.persist();
+    this.setState({ beteiligterEditing: null });
+  };
+
+  updateZeitForm = (e) => {
+    const field = e.currentTarget.dataset.field;
+    const value = e.currentTarget.value;
+    const key = 'zf' + field.charAt(0).toUpperCase() + field.slice(1);
+    const patch = { [key]: value };
+    if (field === 'km' && this.state.zfType === 'fahrt') {
+      const t = (this.settings.taetigkeiten || []).find(x => x.id === this.state.zfTaetigkeitId);
+      const rate = t && t.kmRate != null ? +t.kmRate : 0.42;
+      const km = parseFloat(value) || 0;
+      patch.zfKosten = (km * rate).toFixed(2);
+    }
+    this.setState(patch);
+  };
+
+  pickZeitTaetigkeit = (e) => {
+    const id = e.currentTarget.value;
+    if (!id) {
+      this.setState({ zfTaetigkeitId: '', zfType: 'minuten' });
+      return;
+    }
+    const t = (this.settings.taetigkeiten || []).find(x => x.id === id);
+    if (!t) return;
+    const patch = {
+      zfTaetigkeitId: id,
+      zfType: t.type,
+      zfBeschreibung: t.name || '',
+    };
+    if (t.type === 'minuten') {
+      patch.zfMinuten = String(t.defaultMinuten || '');
+      patch.zfKosten = '';
+      patch.zfKm = '';
+    } else if (t.type === 'kosten') {
+      patch.zfKosten = t.defaultKosten ? String(t.defaultKosten) : '';
+      patch.zfMinuten = '';
+      patch.zfKm = '';
+    } else if (t.type === 'fahrt') {
+      patch.zfKm = '';
+      patch.zfKosten = '';
+      patch.zfMinuten = '';
+    }
+    this.setState(patch);
+  };
+
+  addZeitEintrag = () => {
+    const c = this.selectedClient();
+    if (!c) return;
+    const { zfDatum, zfBeschreibung, zfBeteiligter, zfNotizen, zfMinuten, zfKosten, zfKm, zfType, zfTaetigkeitId } = this.state;
+    if (!zfDatum || !zfBeschreibung.trim()) return;
+    const statusLabel = this.settings.defaultZeitStatus || 'Offen';
+    const sty = statusStyleFor(statusLabel);
+    const entry = {
+      id: uid('z'),
+      datum: fmtDateDE(zfDatum),
+      beschreibung: zfBeschreibung.trim(),
+      beteiligter: zfBeteiligter.trim(),
+      notizen: zfNotizen.trim(),
+      type: zfType,
+      minuten: 0,
+      kosten: 0,
+      km: 0,
+      taetigkeitId: zfTaetigkeitId || '',
+      statusColor: sty.statusColor,
+      statusBg: sty.statusBg,
+      statusLabel,
+    };
+    if (zfType === 'minuten') {
+      const min = parseInt(zfMinuten, 10) || (this.settings.defaultZeitMinuten || 0);
+      if (!min || min <= 0) return;
+      entry.minuten = min;
+    } else if (zfType === 'kosten') {
+      const kosten = parseFloat(zfKosten) || 0;
+      if (kosten <= 0) return;
+      entry.kosten = kosten;
+    } else if (zfType === 'fahrt') {
+      const km = parseFloat(zfKm) || 0;
+      if (km <= 0) return;
+      const t = (this.settings.taetigkeiten || []).find(x => x.id === zfTaetigkeitId);
+      const rate = t && t.kmRate != null ? +t.kmRate : 0.42;
+      entry.km = km;
+      entry.kosten = +(km * rate).toFixed(2);
+    }
+    c.zeiteintraege = c.zeiteintraege || [];
+    c.zeiteintraege.push(entry);
+    this.persist();
+    this.setState({
+      zfBeschreibung: '', zfBeteiligter: '', zfNotizen: '',
+      zfMinuten: '', zfKosten: '', zfKm: '',
+      zfTaetigkeitId: '', zfType: 'minuten',
+    });
+  };
+
+  deleteZeitEintrag = (e) => {
+    e.stopPropagation();
+    const id = e.currentTarget.dataset.id;
+    const c = this.selectedClient();
+    if (!c) return;
+    c.zeiteintraege = c.zeiteintraege.filter(z => z.id !== id);
+    this.persist();
+    this.forceUpdate();
+  };
+
+  toggleZeitSort = () => {
+    this.setState({ zeitSortDir: this.state.zeitSortDir === 'asc' ? 'desc' : 'asc' });
+  };
+
+  getSchema(name) {
+    return name === 'beteiligte' ? this.settings.beteiligteSchema : this.settings.stammdatenSchema;
+  }
+
+  updateSchemaField = (e) => {
+    const { schema, cat, id, attr } = e.currentTarget.dataset;
+    const value = e.currentTarget.value;
+    const sch = this.getSchema(schema);
+    if (!sch || !sch[cat]) return;
+    const f = sch[cat].find(x => x.id === id);
+    if (!f) return;
+    f[attr] = value;
+    if (attr === 'label' && !f.key) {
+      f.key = (schema === 'beteiligte' ? 'bt_' : 'st_') + (value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    }
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  addSchemaField = (e) => {
+    const { schema, cat } = e.currentTarget.dataset;
+    const sch = this.getSchema(schema);
+    if (!sch) return;
+    sch[cat] = sch[cat] || [];
+    sch[cat].push({ id: uid('sf'), key: (schema === 'beteiligte' ? 'bt_' : 'st_') + 'field_' + Math.random().toString(36).slice(2, 7), label: '' });
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  deleteSchemaField = (e) => {
+    const { schema, cat, id } = e.currentTarget.dataset;
+    const sch = this.getSchema(schema);
+    if (!sch || !sch[cat]) return;
+    sch[cat] = sch[cat].filter(f => f.id !== id);
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  openSettings = () => {
+    this.setState({ showSettings: true, settingsTab: 'standard' });
+  };
+
+  closeSettings = () => {
+    this.setState({ showSettings: false });
+  };
+
+  closeSettingsBackdrop = (e) => {
+    if (e.target === e.currentTarget) this.closeSettings();
+  };
+
+  switchSettingsTab = (e) => {
+    this.setState({ settingsTab: e.currentTarget.dataset.id });
+  };
+
+  updateSetting = (e) => {
+    const field = e.currentTarget.dataset.field;
+    let value = e.currentTarget.value;
+    if (field === 'defaultZeitMinuten') value = parseInt(value, 10) || 0;
+    this.settings[field] = value;
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  updateDefBeteiligter = (e) => {
+    const { id, attr } = e.currentTarget.dataset;
+    const value = e.currentTarget.value;
+    const b = (this.settings.defaultBeteiligte || []).find(x => x.id === id);
+    if (!b) return;
+    b[attr] = value;
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  addDefBeteiligter = () => {
+    this.settings.defaultBeteiligte = this.settings.defaultBeteiligte || [];
+    this.settings.defaultBeteiligte.push({ id: uid('db'), role: '', name: '' });
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  deleteDefBeteiligter = (e) => {
+    const id = e.currentTarget.dataset.id;
+    this.settings.defaultBeteiligte = (this.settings.defaultBeteiligte || []).filter(b => b.id !== id);
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  updateDefTaetigkeit = (e) => {
+    const { id, attr } = e.currentTarget.dataset;
+    const value = e.currentTarget.value;
+    const list = this.settings.taetigkeiten || [];
+    const t = list.find(x => x.id === id);
+    if (!t) return;
+    if (attr === 'name') {
+      t.name = value;
+    } else if (attr === 'type') {
+      t.type = value === 'kosten' || value === 'fahrt' ? value : 'minuten';
+      if (t.type === 'minuten') { t.defaultMinuten = t.defaultMinuten || 15; delete t.defaultKosten; delete t.kmRate; }
+      if (t.type === 'kosten')  { t.defaultKosten  = t.defaultKosten  || 0;  delete t.defaultMinuten; delete t.kmRate; }
+      if (t.type === 'fahrt')   { t.kmRate         = t.kmRate         || 0.42; delete t.defaultMinuten; delete t.defaultKosten; }
+    } else if (attr === 'value') {
+      const num = parseFloat((value || '').replace(',', '.')) || 0;
+      if (t.type === 'minuten') t.defaultMinuten = Math.round(num);
+      else if (t.type === 'kosten') t.defaultKosten = num;
+      else if (t.type === 'fahrt')  t.kmRate = num;
+    }
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  addDefTaetigkeit = () => {
+    this.settings.taetigkeiten = this.settings.taetigkeiten || [];
+    this.settings.taetigkeiten.push(normalizeTaetigkeit({ name: '', type: 'minuten', defaultMinuten: 15 }));
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  deleteDefTaetigkeit = (e) => {
+    const id = e.currentTarget.dataset.id;
+    this.settings.taetigkeiten = (this.settings.taetigkeiten || []).filter(t => t.id !== id);
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+
+  updateLetterhead = (e) => {
+    const field = e.currentTarget.dataset.field;
+    const value = e.currentTarget.value;
+    this.settings.letterhead = this.settings.letterhead || { anschrift: '', signatur: '', signaturImage: '' };
+    this.settings.letterhead[field] = value;
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  pickSignaturImage = async () => {
+    if (!window.vaultAPI || !window.vaultAPI.pickSignatureImage) return;
+    const dataUrl = await window.vaultAPI.pickSignatureImage();
+    if (!dataUrl) return;
+    this.settings.letterhead = this.settings.letterhead || { anschrift: '', signatur: '', signaturImage: '' };
+    this.settings.letterhead.signaturImage = dataUrl;
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  clearSignaturImage = () => {
+    if (!this.settings.letterhead) return;
+    this.settings.letterhead.signaturImage = '';
+    this.persistSettings();
+    this.forceUpdate();
+  };
+
+  addTemplate = () => {
+    this.templates.push(normalizeTemplate({ name: 'Neue Vorlage', type: 'mail', subject: '', body: '' }));
+    this.persistTemplates();
+    this.forceUpdate();
+  };
+
+  updateTemplate = (e) => {
+    const { id, field } = e.currentTarget.dataset;
+    const value = e.currentTarget.value;
+    const t = this.templates.find(x => x.id === id);
+    if (!t) return;
+    t[field] = value;
+    this.persistTemplates();
+    this.forceUpdate();
+  };
+
+  deleteTemplate = (e) => {
+    const id = e.currentTarget.dataset.id;
+    this.templates = this.templates.filter(t => t.id !== id);
+    this.persistTemplates();
+    this.forceUpdate();
+  };
+
+  resolveBriefRecipient(type, beteiligterId) {
+    const c = this.selectedClient();
+    if (beteiligterId) {
+      const b = this.getBeteiligterById(beteiligterId);
+      return buildRecipientForBeteiligter(b, type);
+    }
+    return buildRecipientForClient(c, type);
+  }
+
+  pickBriefTemplate = (e) => {
+    const id = e.currentTarget.value;
+    const t = this.templates.find(x => x.id === id);
+    const c = this.selectedClient();
+    if (!t) {
+      this.setState({ briefTemplateId: id, briefDirty: false });
+      return;
+    }
+    const type = t.type || 'mail';
+    this.setState({
+      briefTemplateId: id,
+      briefBeteiligterId: '',
+      briefType: type,
+      briefSubject: c ? applyTemplatePlaceholders(t.subject, c) : t.subject,
+      briefBody:    c ? applyTemplatePlaceholders(t.body, c)    : t.body,
+      briefRecipient: this.resolveBriefRecipient(type, ''),
+      briefDirty: false,
+      briefStatus: '',
+    });
+  };
+
+  pickBriefBeteiligter = (e) => {
+    const id = e.currentTarget.value;
+    this.setState({
+      briefBeteiligterId: id,
+      briefRecipient: this.resolveBriefRecipient(this.state.briefType, id),
+      briefStatus: '',
+    });
+  };
+
+  setBriefType = (e) => {
+    const type = e.currentTarget.dataset.type;
+    const beteiligterId = this.state.briefBeteiligterId;
+    const patch = { briefType: type, briefBeteiligterId: beteiligterId, briefStatus: '' };
+    if (beteiligterId) {
+      patch.briefRecipient = this.resolveBriefRecipient(type, beteiligterId);
+    }
+    this.setState(patch);
+  };
+
+  updateBriefField = (e) => {
+    const field = e.currentTarget.dataset.field;
+    const key = 'brief' + field.charAt(0).toUpperCase() + field.slice(1);
+    this.setState({ [key]: e.currentTarget.value, briefDirty: true, briefStatus: '' });
+  };
+
+  resetBrief = () => {
+    this.setState({
+      briefTemplateId: '',
+      briefBeteiligterId: '',
+      briefSubject: '',
+      briefBody: '',
+      briefRecipient: '',
+      briefDirty: false,
+      briefStatus: '',
+    });
+  };
+
+  sendBrief = async () => {
+    const { briefType, briefRecipient, briefSubject, briefBody } = this.state;
+    if (briefType === 'mail') {
+      const to = (briefRecipient || '').split(/[,;\s]/).map(s => s.trim()).filter(Boolean).join(',');
+      if (!to) { this.setState({ briefStatus: 'Keine Empfänger-E-Mail.' }); return; }
+      const url = 'mailto:' + encodeURIComponent(to)
+        + '?subject=' + encodeURIComponent(briefSubject || '')
+        + '&body='    + encodeURIComponent(briefBody || '');
+      window.location.href = url;
+      this.setState({ briefStatus: 'E-Mail-Programm geöffnet.' });
+      return;
+    }
+    if (!window.vaultAPI || !window.vaultAPI.exportBrief) {
+      this.setState({ briefStatus: 'Export nicht verfügbar.' });
+      return;
+    }
+    const c = this.selectedClient();
+    const safeName = ((c && c.name) || 'Brief').replace(/[^\w\säöüÄÖÜß-]/g, '_');
+    const safeSubject = (briefSubject || 'Brief').replace(/[^\w\säöüÄÖÜß-]/g, '_').slice(0, 60);
+    const letterhead = (this.settings && this.settings.letterhead) || {};
+    const saved = await window.vaultAPI.exportBrief({
+      recipient: briefRecipient,
+      subject: briefSubject,
+      body: briefBody,
+      ownAnschrift:  letterhead.anschrift     || '',
+      signatur:      letterhead.signatur      || '',
+      signaturImage: letterhead.signaturImage || '',
+      suggestedName: safeName + ' – ' + safeSubject + '.docx',
+    });
+    this.setState({ briefStatus: saved ? 'Brief gespeichert: ' + saved : 'Speichern abgebrochen.' });
+  };
+
+  exportZeiten = async () => {
+    const c = this.selectedClient();
+    if (!c || !window.vaultAPI || !window.vaultAPI.exportZeitDocx) return;
+    const safeName = (c.name || 'Mandant').replace(/[^\w\säöüÄÖÜß-]/g, '_');
+    await window.vaultAPI.exportZeitDocx({
+      clientName: c.name || '',
+      entries: (c.zeiteintraege || []).map(z => ({
+        datum: z.datum || '',
+        beschreibung: z.beschreibung || '',
+        beteiligter: z.beteiligter || '',
+        notizen: z.notizen || '',
+        type: z.type || 'minuten',
+        minuten: z.minuten || 0,
+        kosten: +z.kosten || 0,
+        km: +z.km || 0,
+      })),
+      suggestedName: 'Zeiterfassung_' + safeName + '.docx',
+    });
+  };
+
+  navBg(id) {
+    return this.state.activeNav === id ? 'rgba(0,0,0,0.06)' : 'transparent';
+  }
+
+  fmtEuro(n) {
+    const [int, dec] = n.toFixed(2).split('.');
+    return int.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + dec + ' €';
+  }
+
+  renderVals() {
+    const { view, listFilter, selectedClientId, activeTab, activeNav, editMode, beteiligterEditing,
+            zfDatum, zfBeschreibung, zfBeteiligter, zfNotizen, zfMinuten, zfKosten, zfKm, zfTaetigkeitId, zfType,
+            zeitSortDir,
+            showSettings, settingsTab, settingsVaultPath,
+            briefTemplateId, briefBeteiligterId, briefType, briefRecipient, briefSubject, briefBody, briefStatus } = this.state;
+    const c = this.clients.find(cl => cl.id === selectedClientId) || null;
+    const settings = this.settings || DEFAULT_SETTINGS;
+
+    // ── List ──
+    const displayClients = this.clients
+      .filter(cl => listFilter === 'alle' || cl.status === 'aktiv')
+      .map(cl => ({
+        ...cl,
+        statusLabel: cl.status === 'aktiv' ? 'Aktiv' : 'Inaktiv',
+        statusColor: cl.status === 'aktiv' ? '#166534' : '#9b9891',
+        statusBg:    cl.status === 'aktiv' ? 'rgba(22,101,52,0.09)' : 'rgba(0,0,0,0.06)',
+      }));
+
+    // ── View flags ──
+    const showDashboard = view === 'dashboard';
+    const showList      = view === 'list';
+    const showClient    = view === 'client';
+    const showListAlle  = view === 'list' && listFilter === 'alle';
+    const showListAktiv = view === 'list' && listFilter === 'aktiv';
+    const showVorlagen      = view === 'vorlagen';
+    const showStammdaten    = showClient && activeTab === 'stammdaten';
+    const showZeiterfassung = showClient && activeTab === 'zeiterfassung';
+    const showBrief         = showClient && activeTab === 'brief';
+
+    // ── Client header ──
+    const selectedClientName    = c ? c.name         : '';
+    const clientInitial         = c ? c.initial       : '?';
+    const clientColor           = c ? c.color         : '#9b9891';
+    const clientNummer          = c ? c.nummer        : '—';
+    const clientRechtsform      = c ? c.rechtsform    : '—';
+    const clientStatusLabel     = c ? (c.status === 'aktiv' ? 'Aktiv' : 'Inaktiv') : '—';
+    const clientStatusColor     = c && c.status === 'aktiv' ? '#166534' : '#9b9891';
+    const clientStatusBg        = c && c.status === 'aktiv' ? 'rgba(22,101,52,0.09)' : 'rgba(0,0,0,0.06)';
+
+    // ── Stammdaten fields ──
+    const clientName            = c ? c.name            : '—';
+    const clientBranche         = c ? c.branche         : '—';
+    const clientAktenzeichen    = c ? c.aktenzeichen    : '—';
+    const clientStrasse         = c ? c.strasse         : '—';
+    const clientPlzOrt          = c ? c.plzOrt          : '—';
+    const clientEmail           = c ? c.email           : '—';
+    const clientTelefon         = c ? c.telefon         : '—';
+    const clientWebsite         = c ? c.website         : '—';
+    const clientSteuernummer    = c ? c.steuernummer    : '—';
+    const clientUstIdNr         = c ? c.ustIdNr         : '—';
+    const clientHrNummer        = c ? c.hrNummer        : '—';
+    const clientRegistergericht = c ? c.registergericht : '—';
+    const clientNotizen         = c ? (c.notizen || 'Keine Notizen vorhanden') : '—';
+
+    // ── Beteiligte (resolved from global store) ──
+    const selectedBeteiligte = c ? (c.beteiligteRefs || []).map(id => this.getBeteiligterById(id)).filter(Boolean).map(b => {
+      const data = b.data || {};
+      return {
+        id: b.id,
+        name: b.name,
+        initial: b.initial,
+        color: b.color,
+        bgLight: b.bgLight,
+        role:    data.role    || '',
+        kontakt: data.kontakt || '',
+        email:   data.email   || '',
+      };
+    }) : [];
+    const beteiligteCount    = selectedBeteiligte.length + ' Einträge';
+
+    // ── Zeiterfassung ──
+    const fmtEuro = (n) => this.fmtEuro(+n || 0);
+    const fmtEntryValue = (z) => z.type === 'minuten' ? ((z.minuten || 0) + ' min') : fmtEuro(z.kosten);
+    const rawZeit = c ? (c.zeiteintraege || []) : [];
+    let totalMin = 0, totalKosten = 0;
+    rawZeit.forEach(z => {
+      if (z.type === 'minuten') totalMin += z.minuten || 0;
+      else totalKosten += +z.kosten || 0;
+    });
+    const zeitSorted = rawZeit.slice().sort((a, b) => {
+      const p = s => { const [d, mo, y] = (s || '').split('.'); return new Date(+y, +mo - 1, +d).getTime() || 0; };
+      return zeitSortDir === 'asc' ? p(a.datum) - p(b.datum) : p(b.datum) - p(a.datum);
+    });
+    let prevDatum = null;
+    const selectedZeiteintraege = zeitSorted.map(z => {
+      const showDate = z.datum !== prevDatum;
+      prevDatum = z.datum;
+      return {
+        ...z,
+        dauer: fmtEntryValue(z),
+        notizen: z.notizen || '',
+        hasNotizen: !!(z.notizen && z.notizen.trim()),
+        displayDatum: showDate ? z.datum : '',
+      };
+    });
+    const zeitTotal = Math.floor(totalMin / 60) + 'h ' + String(totalMin % 60).padStart(2, '0') + 'min'
+      + (totalKosten > 0 ? ' · ' + fmtEuro(totalKosten) : '');
+    const zeitSortArrow = zeitSortDir === 'asc' ? '↑' : '↓';
+    const mandantOption = c && c.name ? [{ value: c.name + ' (Mandant)' }] : [];
+    const fromStore = this.beteiligteStore.map(b => {
+      const role = (b.data && b.data.role) || '';
+      return { value: b.name + (role ? ' (' + role + ')' : '') };
+    });
+    const fromDefs = (settings.defaultBeteiligte || []).map(b => ({ value: b.name + (b.role ? ' (' + b.role + ')' : '') }));
+    const beteiligteOptions = [...mandantOption, ...fromStore, ...fromDefs].filter(o => o.value && o.value.trim());
+
+    // Stats: 60 min = 39 € (min), 60 min = 150 € (max)
+    const zeitStatDauer  = Math.floor(totalMin / 60) + 'h ' + String(totalMin % 60).padStart(2, '0') + 'min';
+    const zeitStatKosten = this.fmtEuro(totalKosten);
+    const zeitStatMin    = this.fmtEuro(totalMin * (39  / 60));
+    const zeitStatMax    = this.fmtEuro(totalMin * (150 / 60));
+
+    const zfTaetigkeitOptions = (settings.taetigkeiten || []).map(t => {
+      const tag = t.type === 'kosten' ? ' (€)' : t.type === 'fahrt' ? ' (KM)' : ' (' + (t.defaultMinuten || 0) + ' min)';
+      return { id: t.id, label: t.name + tag };
+    });
+    const zfShowMinuten = zfType === 'minuten';
+    const zfShowKosten  = zfType === 'kosten' || zfType === 'fahrt';
+    const zfShowKm      = zfType === 'fahrt';
+    const zfKostenReadOnly = zfType === 'fahrt';
+    const zfKostenBg = zfType === 'fahrt' ? '#f0efec' : '#fff';
+
+    // ── Dashboard ──
+    let dashOffen = 0;
+    this.clients.forEach(cl => {
+      cl.rechnungen.forEach(r => {
+        const amt = parseFloat(r.betrag.replace(/\./g, '').replace(',', '.'));
+        if (r.statusLabel !== 'Bezahlt') dashOffen += amt;
+      });
+    });
+    const recentActivity = [];
+    this.clients.forEach(cl => {
+      (cl.zeiteintraege || []).forEach(z => {
+        const dauer = z.type === 'minuten' ? ((z.minuten || 0) + ' min') : this.fmtEuro(+z.kosten || 0);
+        recentActivity.push({ ...z, dauer, mandant: cl.name });
+      });
+    });
+    recentActivity.sort((a, b) => {
+      const p = s => { const [d, mo, y] = s.split('.'); return new Date(+y, +mo - 1, +d); };
+      return p(b.datum) - p(a.datum);
+    });
+
+    // ── Tab styles ──
+    const tC = (id) => activeTab === id ? '#1a1916'   : '#9b9891';
+    const tW = (id) => activeTab === id ? '500'       : '400';
+    const tB = (id) => activeTab === id ? '#1a1916'   : 'transparent';
+
+    // ── Stamm field rows (schema-driven, value lookup in c.data) ──
+    const stammSchema = settings.stammdatenSchema || { basis: [], kontakt: [], steuer: [] };
+    const cData = (c && c.data) || {};
+    const mkRow = (f, displayColor) => ({
+      key: f.key, label: f.label, value: cData[f.key] != null ? String(cData[f.key]) : '',
+      editable: !!editMode, readOnly: !editMode, color: displayColor || '#37352e',
+    });
+    const stammBasis   = (stammSchema.basis   || []).map(f => mkRow(f));
+    const stammKontakt = (stammSchema.kontakt || []).map(f => mkRow(f, (f.key === 'email' || f.key === 'website') ? '#1d4ed8' : '#37352e'));
+    const stammSteuer  = (stammSchema.steuer  || []).map(f => mkRow(f));
+    const clientNameVal = c ? (c.name || '') : '';
+
+    // ── Beteiligter modal ──
+    const bt = beteiligterEditing;
+    const showBeteiligterModal = !!bt;
+    const btSchema = settings.beteiligteSchema || { basis: [], kontakt: [] };
+    const btData = bt && bt.data || {};
+    const btSchemaCats = bt ? [
+      { key: 'basis',   title: 'Basisdaten', fields: (btSchema.basis   || []).map(f => ({ key: f.key, label: f.label, value: btData[f.key] || '' })) },
+      { key: 'kontakt', title: 'Kontakt',    fields: (btSchema.kontakt || []).map(f => ({ key: f.key, label: f.label, value: btData[f.key] || '' })) },
+    ].filter(cat => cat.fields.length) : [];
+    const btNameOptions = this.beteiligteStore
+      .filter(b => !bt || b.id !== bt.id)
+      .map(b => ({ value: b.name }))
+      .filter(o => o.value);
+
+    // ── Settings ──
+    const stShowStandard   = settingsTab === 'standard';
+    const stShowStammdaten = settingsTab === 'stammdaten';
+    const stShowBeteiligte = settingsTab === 'beteiligte';
+    const stTabC = (id) => settingsTab === id ? '#1a1916'   : '#9b9891';
+    const stTabW = (id) => settingsTab === id ? '500'       : '400';
+    const stTabB = (id) => settingsTab === id ? '#1a1916'   : 'transparent';
+    const stStammSchemaCats = [
+      { key: 'basis',   title: 'Basisdaten',     fields: (stammSchema.basis   || []) },
+      { key: 'kontakt', title: 'Kontakt',        fields: (stammSchema.kontakt || []) },
+      { key: 'steuer',  title: 'Steuer & Recht', fields: (stammSchema.steuer  || []) },
+    ];
+    const stBetSchemaCats = [
+      { key: 'basis',   title: 'Basisdaten', fields: (btSchema.basis   || []) },
+      { key: 'kontakt', title: 'Kontakt',    fields: (btSchema.kontakt || []) },
+    ];
+
+    return {
+      // nav
+      navDashboard: this.navBg('dashboard'),
+      navAlle:      this.navBg('alle'),
+      navAktiv:     this.navBg('aktiv'),
+      navDokumente: this.navBg('dokumente'),
+      navVorlagen:  this.navBg('vorlagen'),
+      navTo: this.navTo, openClient: this.openClient, goBack: this.goBack, switchTab: this.switchTab,
+      addClient: this.addClient,
+
+      // view
+      showDashboard, showList, showClient, showListAlle, showListAktiv, showVorlagen,
+      showStammdaten, showZeiterfassung, showBrief,
+
+      // edit mode
+      editMode, notEditMode: !editMode,
+      editLabel: editMode ? 'Speichern' : 'Bearbeiten',
+      toggleEdit: this.toggleEdit,
+      updateField: this.updateField,
+
+      // list
+      displayClients,
+      listTitle: listFilter === 'alle' ? 'Alle Mandanten' : 'Aktive Mandate',
+      listCount: displayClients.length + ' Mandate',
+      backLabel: listFilter === 'alle' ? 'Alle Mandanten' : 'Aktive Mandate',
+
+      // client header
+      selectedClientName, clientInitial, clientColor,
+      clientNummer, clientRechtsform, clientStatusLabel, clientStatusColor, clientStatusBg,
+      clientStatus: c ? c.status : 'aktiv',
+
+      // stammdaten
+      stammBasis, stammKontakt, stammSteuer,
+      clientNameVal,
+      clientNotizen,
+      selectedBeteiligte, beteiligteCount,
+
+      // beteiligter modal
+      showBeteiligterModal,
+      btTitle:     bt ? (bt.__isNew ? 'Neuer Beteiligter' : (bt.name || 'Beteiligter')) : '',
+      btIsNew:     bt ? !!bt.__isNew : true,
+      btCanDelete: bt ? !bt.__isNew : false,
+      btSaveLabel: bt && bt.__isNew ? 'Hinzufügen' : 'Speichern',
+      btName:      bt ? bt.name    : '',
+      btNameOptions,
+      btSchemaCats,
+      btCustomFields: bt ? (bt.customFields || []) : [],
+      addBeteiligterCustomField:    this.addBeteiligterCustomField,
+      updateBeteiligterCustomField: this.updateBeteiligterCustomField,
+      deleteBeteiligterCustomField: this.deleteBeteiligterCustomField,
+      btColor:     bt ? bt.color   : '#9b9891',
+      btInitial:   bt ? bt.initial : '?',
+      btNameError:    bt && bt.__nameError ? bt.__nameError : '',
+      btHasNameError: !!(bt && bt.__nameError),
+      btNameBorder:   bt && bt.__nameError ? '#be123c' : '#e8e7e3',
+      openBeteiligter: this.openBeteiligter,
+      closeBeteiligter: this.closeBeteiligter,
+      closeBeteiligterBackdrop: this.closeBeteiligterBackdrop,
+      updateBeteiligterField: this.updateBeteiligterField,
+      saveBeteiligter: this.saveBeteiligter,
+      deleteBeteiligter: this.deleteBeteiligter,
+
+      // zeiterfassung
+      selectedZeiteintraege, zeitTotal,
+      zeitStatDauer, zeitStatKosten, zeitStatMin, zeitStatMax,
+      beteiligteOptions,
+      zfDatum, zfBeschreibung, zfBeteiligter, zfNotizen, zfMinuten, zfKosten, zfKm, zfTaetigkeitId,
+      zfTaetigkeitOptions,
+      zfShowMinuten, zfShowKosten, zfShowKm,
+      zfKostenReadOnly, zfKostenBg,
+      zeitSortArrow,
+      toggleZeitSort:     this.toggleZeitSort,
+      updateZeitForm:     this.updateZeitForm,
+      pickZeitTaetigkeit: this.pickZeitTaetigkeit,
+      addZeitEintrag:     this.addZeitEintrag,
+      deleteZeitEintrag:  this.deleteZeitEintrag,
+      exportZeiten:       this.exportZeiten,
+
+      // settings
+      showSettings, settingsVaultPath,
+      openSettings:  this.openSettings,
+      closeSettings: this.closeSettings,
+      closeSettingsBackdrop: this.closeSettingsBackdrop,
+      switchSettingsTab: this.switchSettingsTab,
+      stShowStandard, stShowStammdaten, stShowBeteiligte,
+      stTabStandardColor:    stTabC('standard'),   stTabStandardWeight:    stTabW('standard'),   stTabStandardBorder:    stTabB('standard'),
+      stTabStammdatenColor:  stTabC('stammdaten'), stTabStammdatenWeight:  stTabW('stammdaten'), stTabStammdatenBorder:  stTabB('stammdaten'),
+      stTabBeteiligteColor:  stTabC('beteiligte'), stTabBeteiligteWeight:  stTabW('beteiligte'), stTabBeteiligteBorder:  stTabB('beteiligte'),
+      stDefMin:    String(settings.defaultZeitMinuten ?? ''),
+      stDefStatus: settings.defaultZeitStatus || 'Offen',
+      stDefBeteiligte: settings.defaultBeteiligte || [],
+      stDefTaetigkeiten: (settings.taetigkeiten || []).map(t => {
+        const valueField =
+          t.type === 'minuten' ? String(t.defaultMinuten ?? '') :
+          t.type === 'kosten'  ? String(t.defaultKosten  ?? '') :
+                                 String(t.kmRate         ?? '');
+        const valuePlaceholder =
+          t.type === 'minuten' ? 'Minuten' :
+          t.type === 'kosten'  ? 'Euro' :
+                                 'Satz €/km';
+        return { id: t.id, name: t.name, type: t.type, valueField, valuePlaceholder };
+      }),
+      stStammSchemaCats, stBetSchemaCats,
+      updateSetting:        this.updateSetting,
+      updateDefBeteiligter: this.updateDefBeteiligter,
+      addDefBeteiligter:    this.addDefBeteiligter,
+      deleteDefBeteiligter: this.deleteDefBeteiligter,
+      updateDefTaetigkeit:  this.updateDefTaetigkeit,
+      addDefTaetigkeit:     this.addDefTaetigkeit,
+      deleteDefTaetigkeit:  this.deleteDefTaetigkeit,
+      updateSchemaField: this.updateSchemaField,
+      addSchemaField:    this.addSchemaField,
+      deleteSchemaField: this.deleteSchemaField,
+
+      // tabs
+      tabStammdatenColor:    tC('stammdaten'),    tabStammdatenWeight:    tW('stammdaten'),    tabStammdatenBorder:    tB('stammdaten'),
+      tabZeiterfassungColor: tC('zeiterfassung'), tabZeiterfassungWeight: tW('zeiterfassung'), tabZeiterfassungBorder: tB('zeiterfassung'),
+      tabBriefColor:         tC('brief'),         tabBriefWeight:         tW('brief'),         tabBriefBorder:         tB('brief'),
+
+      // dashboard
+      dashTotalClients:  String(this.clients.length),
+      dashActiveClients: String(this.clients.filter(cl => cl.status === 'aktiv').length),
+      dashOffenBetrag:   this.fmtEuro(dashOffen),
+      recentActivity,
+
+      // templates / vorlagen
+      templatesList:  this.templates.slice(),
+      templatesEmpty: this.templates.length === 0,
+      addTemplate:    this.addTemplate,
+      updateTemplate: this.updateTemplate,
+      deleteTemplate: this.deleteTemplate,
+      letterheadAnschrift:     (settings.letterhead && settings.letterhead.anschrift)     || '',
+      letterheadSignatur:      (settings.letterhead && settings.letterhead.signatur)      || '',
+      letterheadSignaturImage: (settings.letterhead && settings.letterhead.signaturImage) || '',
+      hasSignaturImage:    !!(settings.letterhead && settings.letterhead.signaturImage),
+      noSignaturImage:      !(settings.letterhead && settings.letterhead.signaturImage),
+      updateLetterhead:    this.updateLetterhead,
+      pickSignaturImage:   this.pickSignaturImage,
+      clearSignaturImage:  this.clearSignaturImage,
+
+      // brief / mail
+      briefTemplateId, briefBeteiligterId, briefType, briefRecipient, briefSubject, briefBody, briefStatus,
+      briefIsMail:  briefType === 'mail',
+      briefIsBrief: briefType === 'brief',
+      briefTemplateOptions: this.templates.map(t => ({ id: t.id, label: (t.type === 'brief' ? '✉  ' : '✉  ') + t.name })),
+      briefBeteiligterOptions: this.beteiligteStore.map(b => {
+        const role = (b.data && b.data.role) || '';
+        return { id: b.id, label: b.name + (role ? ' (' + role + ')' : '') };
+      }),
+      briefSendLabel: briefType === 'brief' ? 'Als .docx speichern' : 'E-Mail senden',
+      briefMailBg:    briefType === 'mail'  ? '#1a1916' : '#f0efec',
+      briefMailColor: briefType === 'mail'  ? '#f7f6f3' : '#37352e',
+      briefBriefBg:    briefType === 'brief' ? '#1a1916' : '#f0efec',
+      briefBriefColor: briefType === 'brief' ? '#f7f6f3' : '#37352e',
+      pickBriefTemplate:    this.pickBriefTemplate,
+      pickBriefBeteiligter: this.pickBriefBeteiligter,
+      setBriefType:         this.setBriefType,
+      updateBriefField:     this.updateBriefField,
+      resetBrief:           this.resetBrief,
+      sendBrief:            this.sendBrief,
+    };
+  }
+}
+</script>
+</body>
+</html>
