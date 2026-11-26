@@ -184,3 +184,17 @@ Configure the provider in **Settings → KI / AI**:
 No accounts, no login, no telemetry, no cloud. All data is local files you
 control. The single networked feature is opt-in AI extraction, which is `off`
 until you turn it on.
+
+---
+
+## Variants (`varianten/`)
+
+Two leaner takes on the same idea, built later in June 2026 for a computer
+where installing Node and running a build was not an option:
+
+| Folder | What it is |
+|---|---|
+| `varianten/ohne-build` | Plain Electron with HTML, CSS and JavaScript. No bundler, no TypeScript, start with `npm start`. |
+| `varianten/offline-paket` | React bundled locally (no CDN), runs fully offline, packaged as an installer for Windows, macOS and Linux via electron-builder. |
+
+The main app in `src/` is the most complete version.
